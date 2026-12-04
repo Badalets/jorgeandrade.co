@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CoLab · RITMO 5K · prévia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Hanken+Grotesk:wght@600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F4EE}
+button{font:inherit;cursor:pointer}
+.only-d{display:none !important}
+.r5-tagm{position:absolute;top:10px;right:10px;background:rgba(15,26,43,.86);color:#ffffff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;font-family:Inter,sans-serif}
+.r5-id{display:flex;flex-direction:column;gap:14px}
+.r5-cards{display:flex;flex-direction:column;gap:12px}
+.r5-card{background:#ffffff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.r5-card-top{display:grid;grid-template-columns:120px 1fr;gap:0;align-items:start}
+.r5-card-img{position:relative;background:#ffffff;border-right:1px solid #EEF0F2}
+.r5-card-img img{width:100%;aspect-ratio:4/5;height:auto;object-fit:contain;display:block}
+.r5-det-btn{min-height:44px;border-radius:10px;border:1px solid #CBD0D8;background:#ffffff;color:#0F1A2B;font-weight:700;font-size:13px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.r5-det-btn:focus-visible,.r5-cta:focus-visible{outline:3px solid #2B6BFF;outline-offset:2px}
+.r5-entry{position:relative;border-radius:16px;overflow:hidden;background:#0B1220;color:#ffffff}
+.r5-entry .r5-title{text-transform:uppercase}
+.r5-entry .r5-art.only-m{aspect-ratio:1086/1330;object-fit:cover;object-position:top}
+.r5-colm{aspect-ratio:1200/885;object-fit:cover;object-position:top}
+.r5-zoom{max-width:400px}
+.r5-clip .r5-art.only-m{aspect-ratio:1086/1330;object-fit:cover;object-position:top}
+.r5-colc{aspect-ratio:1200/885;object-fit:cover;object-position:top}
+.r5-below{padding:0 18px 20px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.r5-below p{margin:0;font-family:Inter,sans-serif;font-size:15px;line-height:1.45;color:#F4F4F2}
+@media (min-width:900px){
+  .r5-tagm{display:none}
+  .r5-colm{aspect-ratio:auto}
+  .r5-id{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) !important}
+  .r5-id{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+  .r5-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+  .r5-card-top{grid-template-columns:1fr}
+  .r5-card-img{border-right:0;border-bottom:1px solid #EEF0F2}
+  .r5-card-desc{min-height:2.9em}
+  .r5-ideal span{min-height:2.9em}
+  .r5-below{position:absolute;left:6.2%;right:52%;top:60%;padding:0}
+  .r5-below p{font-size:clamp(15px,1.6cqw,24px)}
+}
+.r5-hero{position:relative;container-type:inline-size;overflow:hidden;background:#0B1220;color:#ffffff}
+.r5-art{display:block;width:100%;height:auto}
+.r5-txt{position:absolute;left:6.2%;top:6.5%;right:40%;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(4px,1.6cqw,16px)}
+.r5-logo{display:block;width:clamp(96px,30cqw,330px);height:auto;margin-bottom:clamp(4px,2.4cqw,22px)}
+.r5-kick{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(11px,2.4cqw,22px);letter-spacing:.04em;color:#C8F031}
+.r5-title{margin:0;font-family:Inter,sans-serif;font-style:italic;font-weight:800;font-size:clamp(30px,8.6cqw,92px);line-height:1;letter-spacing:-.01em;color:#F4F4F2}
+.r5-sub{margin:0;font-family:Inter,sans-serif;font-size:clamp(14px,3.4cqw,30px);line-height:1.3;color:#F4F4F2}
+.r5-cta{margin-top:clamp(6px,1.6cqw,18px);min-height:46px;padding:0 18px;border-radius:12px;border:0;background:#C8F031;color:#0F1A2B;font-weight:800;font-size:14px;font-family:Inter,sans-serif}
+.r5-tag{position:absolute;top:10px;right:10px;background:rgba(15,26,43,.82);color:#ffffff;font-size:11px;padding:4px 9px;border-radius:999px;font-family:Inter,sans-serif}
+.r5-grid{display:flex;flex-direction:column;gap:14px}
+.r5-vit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.r5-pdp{display:flex;flex-direction:column}
+.r5-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12px;line-height:1.45}
+.r5-dl dt{color:#5C5F66}.r5-dl dd{margin:0;color:#17181A}
+.r5-card-txt{padding:14px 14px 14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.r5-card-desc{font-size:14px;line-height:1.45;color:#3B3D42;max-width:34ch}
+.r5-ideal{display:flex;flex-direction:column;gap:2px;border-left:3px solid #FFD100;padding-left:9px;margin-top:2px}
+.r5-ideal b{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5C5F66}
+.r5-ideal span{font-size:13px;line-height:1.45;color:#17181A;max-width:34ch}
+.r5-ficha{border-top:1px solid #ECEEF1;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.r5-ficha .r5-dl{font-size:13px;gap:6px 14px}
+@media (min-width:900px){
+  .only-m{display:none !important}
+  .only-d{display:block !important}
+  .r5-txt{top:19%;right:52%;gap:clamp(6px,1cqw,16px)}
+  .r5-logo{width:clamp(140px,16.6cqw,300px);margin-bottom:clamp(8px,1.6cqw,28px)}
+  .r5-kick{font-size:clamp(12px,1.35cqw,22px)}
+  .r5-title{font-size:clamp(40px,4.9cqw,96px)}
+  .r5-sub{font-size:clamp(15px,1.75cqw,30px)}
+  .r5-sec{max-width:1180px;margin:0 auto;width:100%;box-sizing:border-box;padding-left:32px !important;padding-right:32px !important}
+  .r5-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .r5-vit{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .r5-pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;max-width:1180px;margin:0 auto;padding:24px 32px 110px;box-sizing:border-box}
+  .r5-pdp-img{height:560px !important;border-radius:16px}
+  .r5-fig{max-width:880px;align-self:center;width:100%}
+  .r5-wide{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center}
+  .r5-wide{max-width:1180px;margin-left:auto !important;margin-right:auto !important}
+}
+button:focus-visible,summary:focus-visible{outline:3px solid #2F6FEB;outline-offset:2px}
+.r5-enc{margin:0 -18px;display:flex;flex-direction:column;gap:8px}
+.r5-enc img{display:block;width:100%;height:auto;aspect-ratio:1448/1086;object-fit:cover;background:#E6E1D7}
+.r5-enc figcaption{padding:0 18px;font-size:12px;color:#5C5F66}
+@media (min-width:900px){.r5-enc{margin:0}.r5-enc img{border-radius:16px}.r5-enc figcaption{padding:0}}
+.co-main{container-type:inline-size}
+.co-sec{width:100%;box-sizing:border-box;margin:0 auto}
+.co-a1{display:flex;flex-direction:column}
+.co-fig{margin:0;display:flex;flex-direction:column}
+.co-img{display:block;width:100%;height:auto;aspect-ratio:1122/1120;object-fit:cover;object-position:50% 28%;background:#17181A}
+.co-cap{padding:8px 18px 0;font-size:12px;letter-spacing:.02em;color:#9EA3AB}
+.co-link{min-height:44px;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:#17181A;text-decoration:underline;text-underline-offset:3px}
+.co-link svg{flex:none}
+.co-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.co-txt{padding:18px 18px 24px;display:flex;flex-direction:column;gap:14px}
+.co-h1{margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:34px;line-height:1.06;letter-spacing:-.03em;color:#17181A}
+.co-h2{margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:30px;line-height:1.08;letter-spacing:-.03em;color:#17181A}
+.co-p{margin:0;font-size:16px;line-height:1.6;color:#3B3D42;max-width:34em}
+.co-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-passos{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:10px}
+.co-passos li{background:#ffffff;border-radius:14px;padding:14px;display:grid;grid-template-columns:28px 1fr;gap:4px 12px;align-items:start}
+.co-passos .n{grid-row:span 2;width:28px;height:28px;border-radius:999px;background:#FFD100;color:#17181A;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.co-quem{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#17181A;color:#ffffff;vertical-align:2px}
+@container (min-width:900px){
+  .co-sec{max-width:760px;padding-left:32px !important;padding-right:32px !important}
+  .co-a1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;max-width:1180px;margin:0 auto;padding:40px 32px;box-sizing:border-box}
+  .co-fig{order:2}
+  .co-img{aspect-ratio:1122/1300;object-position:50% 30%;border-radius:16px}
+  .co-cap{padding:10px 0 0}
+  .co-txt{padding:0;gap:18px}
+  .co-h1{font-size:54px}
+  .co-h2{font-size:44px}
+  .co-p{font-size:18px}
+  .co-duo{gap:16px}
+  .co-passos{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .co-passos li{grid-template-columns:1fr}
+  .co-passos .n{grid-row:auto}
+}
+.br-col,.br-2c{display:contents}
+@media (min-width:900px){
+  .br-root{--g:clamp(24px,4vw,56px)}
+  .br-pad,.br-sec-pad{padding-left:max(var(--g),calc((100% - 1120px) / 2)) !important;padding-right:max(var(--g),calc((100% - 1120px) / 2)) !important;box-sizing:border-box}
+  .br-main{scrollbar-gutter:stable both-edges}
+  .r5-sec,.co-sec{max-width:none !important;width:100%;margin:0 !important;box-sizing:border-box;padding-left:max(var(--g),calc((100% - 1120px) / 2)) !important;padding-right:max(var(--g),calc((100% - 1120px) / 2)) !important}
+  .br-main .r5-sec,.br-main .co-sec{padding-top:20px !important;padding-bottom:40px !important}
+  .co-a1{max-width:none !important;padding:48px max(var(--g),calc((100% - 1120px) / 2)) !important;gap:56px}
+  .br-main h2:not(.r5-title),.co-h2{font-size:42px !important;line-height:1.06 !important}
+  .br-foot{align-items:center;gap:12px}
+  .br-foot .br-back{width:auto !important;min-width:120px;padding:0 22px;min-height:48px !important}
+  .br-foot .br-cta{flex:none !important;min-width:240px;padding:0 32px;min-height:48px !important;margin-left:auto;order:2}
+  .br-foot .br-fnote{flex:1 1 0 !important;flex-basis:auto !important;order:1;text-align:right;padding-right:8px}
+  .br-bar{left:max(var(--g),calc((100% - 1120px) / 2)) !important;right:max(var(--g),calc((100% - 1120px) / 2)) !important;bottom:16px !important;padding:8px !important}
+  .br-bar button{padding:0 22px !important}
+  .br-col{display:flex;flex-direction:column;gap:inherit;min-width:0}
+  .br-2c{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+  
+  .co-sec{display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 32px !important;align-items:start}
+  .co-sec > .co-h2,.co-sec > .co-passos{grid-column:1 / -1}
+  
+  .br-s1{display:grid !important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"fig h" "fig p";gap:16px 56px !important;align-items:start}
+  .br-s1 > figure{grid-area:fig}.br-s1 > h2{grid-area:h;align-self:end}.br-s1 > p{grid-area:p;max-width:30em}
+  
+  .br-s2 .r5-id{grid-template-columns:minmax(0,3fr) minmax(0,2fr) !important;gap:32px;align-items:stretch}
+  .br-s2 .r5-id > div:first-child{height:100%}
+  .br-s2 .r5-id > div:first-child > figure{flex:1;justify-content:center}
+  .br-s2 .r5-zoom{max-width:none}
+  
+  .br-s3{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"h fig" "p fig" "cards cards" "note note";gap:16px 48px !important;align-items:start}
+  .br-s3 > h2{grid-area:h;align-self:end}.br-s3 > p:first-of-type{grid-area:p;max-width:30em}
+  .br-s3 > figure{grid-area:fig;max-width:none !important}.br-s3 > .r5-cards{grid-area:cards;margin-top:16px}.br-s3 > p:last-of-type{grid-area:note}
+  .br-s3 .r5-card-img img{aspect-ratio:4/3;padding:14px;box-sizing:border-box}
+  
+  .br-s4{display:grid !important;grid-template-columns:minmax(0,1fr) 360px;gap:12px 32px !important;align-items:start}
+  .br-s4 > .br-g1{grid-column:1;grid-row:1}.br-s4 > .br-aside{grid-column:2;grid-row:1 / 3;position:sticky;top:0}.br-s4 > p{grid-column:1;grid-row:2}
+  
+  .br-s6 > .br-tabs{max-width:440px}
+  .br-s6 p{max-width:46em}
+  
+  .br-s7{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px !important;align-items:start}
+  .br-s7 > .br-head{grid-column:1 / -1}.br-s7 > .br-head > div{max-width:560px}.br-s7 > .br-head > p{max-width:46em}
+  .br-s7 > .br-g1{grid-column:1;grid-row:2}.br-s7 > .br-g2{grid-column:2;grid-row:2}
+  
+  .br-s8,.br-s9{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px !important;align-items:start}
+  .br-s8 > sc-if{display:contents}
+  .br-s8 .br-head,.br-s8 .br-b3,.br-s8 .br-links,.br-s8 .br-det,.br-s8 .br-faq{grid-column:1 / -1}
+  .br-s8 .br-b1{grid-column:1}.br-s8 .br-b2{grid-column:2}
+  .br-s8 .br-resumo{flex-direction:row !important;gap:32px !important}.br-s8 .br-resumo > div{flex:1;border-top:0 !important;padding-top:0 !important}.br-s8 .br-resumo > div + div{border-left:1px solid #33353A;padding-left:32px}
+  .br-s8 .br-det{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px !important;align-items:start}
+  .br-s8 .br-det > h3,.br-s8 .br-det > .br-full{grid-column:1 / -1}
+  .br-s9 > .br-g1{grid-column:1;grid-row:1}.br-s9 > .br-g2{grid-column:2;grid-row:1 / 3}.br-s9 > .br-g3{grid-column:1;grid-row:2}
+  .br-s9{padding-top:40px !important}
+  
+  .br-ok > *{max-width:620px}
+  .br-narrow > *{max-width:760px}
+}
+</style>
+<style>
+html,body{margin:0;height:100%}
+#app .br-root{height:100vh}
+@supports (height:100dvh){#app .br-root{height:100dvh !important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div class="br-root" style="width:100%;height:100vh;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:#17181A;background:{{pageBg}};overflow:hidden;position:relative">
+
+<sc-if value="{{apVisivel}}" hint-placeholder-val="{{ false }}">
+  <header class="br-pad" style="height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:{{apFg}}">
+    <span role="img" aria-label="CoLab" style="display:flex;align-items:center;gap:8px"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 0H100V26H26V74H100V100H20A20 20 0 0 1 0 80V20A20 20 0 0 1 20 0Z" fill="{{apFg}}"/><rect x="36" y="36" width="28" height="28" rx="3" fill="#FFD100"/></svg><span aria-hidden="true" style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.03em">CoLab</span></span>
+    <span style="font-size:12px;color:{{apMuted}}">{{apEtapa}}</span>
+  </header>
+  <div class="br-pad" style="flex:none;display:flex;gap:4px;padding:0 18px 8px"><sc-for list="{{apProgress}}" as="pg" hint-placeholder-count="6"><span style="flex:1;height:3px;border-radius:2px;background:{{pg.bg}}"></span></sc-for></div>
+  <main class="co-main br-main" style="{{mainStyle}}">
+    <sc-if value="{{apEntrada}}" hint-placeholder-val="{{ true }}">
+      <section class="co-a1">
+        <figure class="co-fig">
+          <img class="co-img" src="img/c3df6ca799fefdb4de6be1ecc4711c45.webp" alt="Boné e garrafa térmica pretos com a marca RITMO 5K, ao lado de uma caixa kraft e um cartão preto com a mesma marca, sobre fundo escuro com luz amarela. Cena ilustrativa." width="1122" height="1402">
+          <figcaption class="co-cap">RITMO 5K · exemplo ilustrativo</figcaption>
+        </figure>
+        <div class="co-txt">
+          <h1 class="co-h1" style="color:#ffffff">Lance uma coleção <span style="color:#FFD100">com a sua marca.</span></h1>
+          <p class="co-p" style="color:#D5D7DB"><strong style="color:#ffffff;font-weight:600">Você lança a coleção com a sua marca e divulga para sua comunidade.</strong> A Flic cuida da produção, da loja e dos pedidos. Você acompanha as vendas no seu painel e segue criando.</p>
+        </div>
+      </section>
+    </sc-if>
+    <sc-if value="{{apComo}}" hint-placeholder-val="{{ false }}">
+      <section class="co-sec" style="padding:24px 18px 28px;display:flex;flex-direction:column;gap:18px">
+        <h2 class="co-h2">Como a CoLab funciona</h2>
+        <ol class="co-passos">
+          <li><span class="n">1</span><strong style="font-size:16px">O que você constrói <span class="co-quem">Você</span></strong><span style="font-size:14px;line-height:1.5;color:#3B3D42">Uma coleção com a sua marca, com a curadoria da Flic. Você lança e divulga para a sua comunidade.</span></li>
+          <li><span class="n">2</span><strong style="font-size:16px">O que você recebe <span class="co-quem">CoLab</span></strong><span style="font-size:14px;line-height:1.5;color:#3B3D42"><b>A loja do fã</b>, onde a sua comunidade compra, e <b>o painel do creator</b>, onde você acompanha vendas, pedidos e estoque.</span></li>
+          <li><span class="n">3</span><strong style="font-size:16px">Quem opera <span class="co-quem">Flic</span></strong><span style="font-size:14px;line-height:1.5;color:#3B3D42">A Flic: produção, estoque, separação, embalagem e despacho de cada pedido. O atendimento ao fã segue o plano.</span></li>
+        </ol>
+        <div style="background:#ffffff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column">
+          <figure style="margin:0;display:flex;flex-direction:column">
+            <img src="img/72f8ffef5dd7eeb1fa198fb0c41b8939.webp" alt="Retrato de Jorge, fundador da Flic" width="1448" height="1086" style="display:block;width:100%;height:auto;aspect-ratio:1448/1086;object-fit:cover;background:#17181A">
+            <figcaption style="padding:10px 18px 0;font-size:12px;color:#5C5F66">Jorge · fundador da Flic desde 2010</figcaption>
+          </figure>
+          <div style="padding:14px 18px 14px;display:flex;flex-direction:column;gap:12px">
+            <h3 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:22px;line-height:1.2">Conheça quem coloca sua coleção de pé.</h3>
+            <p class="co-p">Sou Jorge. Desde 2010, a Flic trabalha com produtos personalizados para empresas.</p>
+            <p class="co-p">Com a CoLab, levamos essa experiência para creators que querem lançar uma coleção própria.</p>
+            <nav aria-label="Conheça o Jorge" style="display:flex;flex-wrap:wrap;gap:0 18px"><a class="co-link" href="https://www.instagram.com/jorgeandrade.jr/" target="_blank" rel="noopener noreferrer">Conheça o Jorge<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="co-sr"> (abre em nova aba)</span></a></nav>
+          </div>
+        </div>
+        <div style="background:#FFF6CC;border:1px solid #F0D766;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+          <span style="display:flex;flex-direction:column;gap:2px">
+            <h3 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:30px;line-height:1.05;letter-spacing:-.02em">RITMO 5K</h3>
+            <span style="font-size:14px;font-weight:600;color:#3B3D42">Um projeto autoral da CoLab</span>
+          </span>
+          <p class="co-p" style="font-size:15px">Uma marca de corrida, uma primeira coleção. Explore as peças e veja como a identidade de uma comunidade pode ganhar forma em uma loja própria.</p>
+          <button onClick="{{apLoja}}" style="min-height:44px;border:0;background:transparent;padding:0;font-size:14px;font-weight:700;color:#17181A;text-decoration:underline;font-family:inherit">Ir direto à loja de demonstração</button>
+        </div>
+      </section>
+    </sc-if>
+  </main>
+  <footer class="br-pad br-foot" style="flex:none;padding:10px 18px 16px;display:flex;gap:10px;background:{{apFootBg}};border-top:1px solid {{apLine}}">
+    <sc-if value="{{apComo}}" hint-placeholder-val="{{ false }}"><button class="br-back" onClick="{{apBack}}" style="width:96px;min-height:52px;border-radius:14px;border:1px solid #cfc9bd;background:transparent;color:#17181A;font-weight:600;font-size:14px">Voltar</button></sc-if>
+    <button class="br-cta" onClick="{{apNext}}" style="flex:1;min-height:52px;border-radius:14px;border:0;background:{{apCtaBg}};color:{{apCtaFg}};font-weight:700;font-size:15px">{{apCtaTxt}}</button>
+  </footer>
+</sc-if>
+
+<sc-if value="{{salaVisivel}}" hint-placeholder-val="{{ true }}">
+  <header class="br-pad" style="height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:{{headFg}}">
+    <span style="display:flex;align-items:center;gap:7px"><svg width="18" height="18" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 0H100V26H26V74H100V100H20A20 20 0 0 1 0 80V20A20 20 0 0 1 20 0Z" fill="{{headFg}}"/><rect x="36" y="36" width="28" height="28" rx="3" fill="#FFD100"/></svg><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:15px;letter-spacing:-.03em">CoLab</span></span>
+    <span style="font-size:12px;color:{{headMuted}}">apresentação CoLab · RITMO 5K</span>
+  </header>
+  <sc-if value="{{showProgress}}" hint-placeholder-val="{{ false }}">
+    <div class="br-pad" style="flex:none;display:flex;gap:4px;padding:0 18px 8px">
+      <sc-for list="{{progress}}" as="pg" hint-placeholder-count="8"><span style="flex:1;height:3px;border-radius:2px;background:{{pg.bg}}"></span></sc-for>
+    </div>
+    <div class="br-pad" style="flex:none;padding:0 18px 4px;font-size:11px;font-weight:700;letter-spacing:.12em;color:#5C5F66">{{stepLabel}}</div>
+  </sc-if>
+
+  <main class="br-main" style="{{mainStyle}}">
+    <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
+      <section style="display:flex;flex-direction:column;color:#ffffff">
+        <div class="r5-sec" style="padding:2px 18px 10px"><span style="display:inline-block;font-size:12px;font-weight:700;color:#17181A;background:#FFD100;border-radius:999px;padding:4px 10px">Projeto autoral da CoLab · demonstração</span></div>
+        <div class="r5-hero"><img class="r5-art only-m" src="img/85d2f97892e3fe3dc49483243b7acb5d.webp" alt="Pace Cap, Endurance 1000 e Recovery Cup pretos, juntos numa pista ao amanhecer. Simulação digital." width="1086" height="1448"><img class="r5-art only-d" src="img/7401241daf5d344ec9740219a14cd40d.webp" alt="Pace Cap, Endurance 1000 e Recovery Cup pretos, juntos numa pista ao amanhecer. Simulação digital." width="1672" height="941"><span class="r5-tag">simulação digital</span><div class="r5-txt"><img class="r5-logo" src="img/733537f423b2fc1e2156691a53cdcf60.svg" alt="RITMO 5K"><span class="r5-kick">ESSENTIALS / DROP 001</span><h1 class="r5-title">O RITMO<br>É NOSSO.</h1><p class="r5-sub">Dentro e fora da corrida.</p></div></div>
+        <div class="r5-sec" style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px">
+          <span style="font-weight:800;letter-spacing:.12em;font-size:12px;color:#C8F031">COLEÇÃO, LOJA E NÚMEROS</span>
+          <h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:30px;line-height:1.06;letter-spacing:-.03em">Veja como sua coleção pode <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:0;color:#C8F031">funcionar.</span></h2>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:#D7DBE0">A RITMO 5K é um projeto autoral da CoLab: três peças, a loja do fã e o painel do creator.</p>
+          <button onClick="{{goComunidade}}" style="align-self:flex-start;min-height:44px;border:0;background:transparent;padding:0;font-size:14px;font-weight:600;color:#ffffff;text-decoration:underline;font-family:inherit">Antes, ver a comunidade e a identidade</button>
+          <p style="margin:0;font-size:13px;line-height:1.5;color:#AEB6C2">Pace Cap, Endurance 1000 e Recovery Cup, em preto. A cena é uma simulação digital; o produto real está nas fotos de referência de cada ficha.</p>
+        </div>
+      </section>
+    </sc-if>
+    <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
+      <section class="r5-sec br-s1" style="padding:6px 18px 28px;display:flex;flex-direction:column;gap:18px;max-width:640px">
+        <figure class="r5-enc" style="margin-top:0;margin-bottom:0">
+          <img src="img/6eddd2c28c96c91b8dd6236c8a43d615.webp" alt="Grupo de corredores conversando e se alongando numa pista ao amanhecer, antes da primeira volta. Cena ilustrativa com pessoas fictícias." width="1448" height="1086">
+          <figcaption>Cena ilustrativa · RITMO 5K</figcaption>
+        </figure>
+        <h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:32px;line-height:1.06;letter-spacing:-.03em">Toda corrida começa no encontro.</h2>
+        <p style="margin:0;font-size:17px;line-height:1.6;color:#3B3D42">Antes da primeira volta, a turma se encontra. Depois dos quilômetros, o café prolonga a conversa. A primeira coleção da RITMO 5K nasce desses momentos.</p>
+      </section>
+    </sc-if>
+    <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+      <section class="br-s2 r5-sec" style="padding:6px 18px 20px;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:29px;line-height:1.06;letter-spacing:-.03em">A marca que vai junto.</h2>
+        <div class="r5-id">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <figure style="margin:0;background:#0B1220;border-radius:16px;padding:34px 24px;display:flex;flex-direction:column;align-items:center;gap:14px">
+              <img src="img/733537f423b2fc1e2156691a53cdcf60.svg" alt="Logo RITMO 5K: três barras e wordmark" width="677" height="194" style="width:78%;max-width:340px;height:auto;display:block">
+              <figcaption style="font-size:12px;color:#AEB6C2;text-align:center">Logo RITMO 5K · três barras e nome</figcaption>
+            </figure>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:#3B3D42">As três barras da RITMO 5K ganham lugar no boné, na garrafa e no copo. A mesma assinatura acompanha a comunidade dentro e fora da pista.</p>
+          </div>
+          <figure class="r5-zoom" style="margin:0;display:flex;flex-direction:column;gap:8px">
+            <div style="position:relative;border-radius:16px;overflow:hidden;background:#0B1220"><img src="img/2fd92f2d64a06c875ae03cb145409e8d.webp" alt="Ampliação do Recovery Cup preto com a marca RITMO 5K abaixo do aro de inox. Simulação digital." width="320" height="400" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block"><span class="r5-tag">simulação digital</span></div>
+            <figcaption style="font-size:13px;line-height:1.45;color:#3B3D42">Recovery Cup, de perto. Assinatura RITMO 5K em uma cor, com acabamento conferido na amostra.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </sc-if>
+    <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+      <section class="br-s3 r5-sec" style="padding:6px 18px 20px;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:29px;line-height:1.06;letter-spacing:-.03em">Da primeira volta ao <span style="white-space:nowrap">pós-treino.</span></h2>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#3B3D42">Pace Cap para o encontro na pista. Endurance 1000 para levar no treino. Recovery Cup para a pausa depois.</p>
+        <figure class="r5-fig" style="margin:0;border-radius:16px;overflow:hidden;background:#0B1220;position:relative">
+          <img class="r5-colm" src="img/6f3ccc29754d49bec9dcdb1001222cd3.webp" alt="Pace Cap, Endurance 1000 e Recovery Cup pretos, juntos numa pista ao amanhecer. Simulação digital." width="1200" height="960" style="width:100%;height:auto;display:block"><span class="r5-tagm">simulação digital</span>
+        </figure>
+        <div class="r5-cards">
+          <sc-for list="{{dropCards}}" as="p" hint-placeholder-count="3">
+            <article class="r5-card">
+              <div class="r5-card-top">
+                <div class="r5-card-img"><img src="{{p.sim}}" alt="{{p.simAlt}}"><span style="position:absolute;left:6px;bottom:6px;background:rgba(15,26,43,.86);color:#ffffff;font-size:11px;font-weight:600;padding:3px 7px;border-radius:999px">simulação</span></div>
+                <div class="r5-card-txt">
+                  <strong style="font-size:17px;line-height:1.2">{{p.nome}}</strong>
+                  <span class="r5-card-desc">{{p.desc}}</span>
+                  <span class="r5-ideal"><b>Ideal para</b><span>{{p.ideal}}</span></span>
+                  <button style="align-self:flex-start;margin-top:4px" class="r5-det-btn" onClick="{{p.toggle}}" aria-expanded="{{p.aberto}}" aria-controls="{{p.detId}}">{{p.detTxt}}</button>
+                </div>
+              </div>
+              <sc-if value="{{p.aberto}}" hint-placeholder-val="{{ false }}">
+                <div id="{{p.detId}}" class="r5-ficha" role="region" aria-label="{{p.detLabel}}">
+                  <dl class="r5-dl"><sc-for list="{{p.ficha}}" as="f" hint-placeholder-count="5"><dt>{{f.l}}</dt><dd>{{f.v}}</dd></sc-for></dl>
+                  <figure style="margin:0;display:flex;flex-direction:column;gap:6px;border-top:1px solid #ECEEF1;padding-top:12px"><img src="{{p.ref}}" alt="{{p.refAlt}}" style="width:100%;height:180px;object-fit:contain;background:#ffffff;display:block"><figcaption style="font-size:12px;line-height:1.45;color:#5C5F66">Foto da peça real, sem a marca RITMO 5K.</figcaption></figure>
+                </div>
+              </sc-if>
+            </article>
+          </sc-for>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.5;color:#3B3D42;font-weight:600">Veja como seus fãs comprariam na sua loja.</p>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+      <section class="br-s4 r5-sec" style="padding:6px 18px 20px;display:flex;flex-direction:column;gap:12px">
+        <div class="br-col br-g1">
+        <h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:27px;line-height:1.06;letter-spacing:-.03em">Escolha o lote de cada peça.</h2>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:#3B3D42">Os lotes alimentam a simulação de ganhos e o investimento. Dá para tirar uma peça da coleção, se preferir.</p>
+        <sc-for list="{{escolha}}" as="e" hint-placeholder-count="3">
+          <div style="background:#ffffff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;border:{{e.borda}}">
+            <div style="display:flex;gap:12px;align-items:center">
+              <img src="{{e.img}}" alt="" style="width:56px;height:70px;object-fit:contain;background:#ffffff;border-radius:8px;flex:none;opacity:{{e.imgOpacity}}">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><strong style="font-size:15px">{{e.nome}}</strong><span style="font-size:12px;color:#5C5F66">venda sugerida {{e.varejoTxt}}</span></div>
+              <button onClick="{{e.toggle}}" aria-pressed="{{e.on}}" style="min-width:84px;min-height:44px;border-radius:999px;border:0;background:{{e.toggleBg}};color:{{e.toggleFg}};font-size:12px;font-weight:700">{{e.toggleTxt}}</button>
+            </div>
+            <sc-if value="{{e.on}}" hint-placeholder-val="{{ true }}">
+              <div role="group" aria-label="{{e.lotesLabel}}" style="display:flex;gap:6px">
+                <sc-for list="{{e.lots}}" as="l" hint-placeholder-count="5"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" aria-disabled="{{l.off}}" aria-label="{{l.aria}}" title="{{l.motivo}}" style="flex:1;min-height:44px;border-radius:10px;border:{{l.border}};background:{{l.bg}};font-size:13px;font-weight:600;color:{{l.fg}};text-decoration:{{l.risco}}">{{l.label}}</button></sc-for>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+                <span style="font-size:13px;color:#3B3D42"><span style="font-family:'JetBrains Mono',monospace;color:#17181A">{{e.precoTxt}}</span>/peça</span>
+                <span style="font-size:13px;color:#3B3D42">lote <strong style="font-family:'JetBrains Mono',monospace;color:#17181A">{{e.loteTxt}}</strong></span>
+              </div>
+              <span style="font-size:11px;line-height:1.45;color:#5C5F66">{{e.nota}}</span>
+            </sc-if>
+          </div>
+        </sc-for>
+        </div>
+        <div class="br-aside" style="background:#0F1A2B;color:#ffffff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:13px">{{resumoColecao}}</span><span style="font-family:'JetBrains Mono',monospace;font-size:16px">{{compraTxt}}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#C9CED6"><span>{{implLinha}}</span><span style="font-family:'JetBrains Mono',monospace">{{implTotalTxt}}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #22324A;padding-top:6px"><span style="font-size:13px;font-weight:700">Investimento inicial</span><span style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#C8F031">{{invTxt}}</span></div>
+        </div>
+        <p style="margin:0;font-size:11px;line-height:1.5;color:#5C5F66">Preço da Flic por peça em cada lote, já com a personalização e produção em 15 dias úteis. Lote riscado: indisponível para esta peça (estoque ou preço ao fã). Os valores do dia vão na sua proposta.</p>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{s5}}" hint-placeholder-val="{{ false }}">
+      <section class="r5-sec" style="padding:6px 18px 20px;display:flex;flex-direction:column;gap:12px">
+        <div class="r5-entry r5-hero">
+          <img class="r5-art only-m" src="img/85d2f97892e3fe3dc49483243b7acb5d.webp" alt="Pace Cap, Endurance 1000 e Recovery Cup pretos, juntos numa pista ao amanhecer. Simulação digital." width="1086" height="1448">
+          <img class="r5-art only-d" src="img/7401241daf5d344ec9740219a14cd40d.webp" alt="Pace Cap, Endurance 1000 e Recovery Cup pretos, juntos numa pista ao amanhecer. Simulação digital." width="1672" height="941">
+          <span class="r5-tagm">simulação digital</span>
+          <div class="r5-txt"><img class="r5-logo" src="img/733537f423b2fc1e2156691a53cdcf60.svg" alt="RITMO 5K"><span class="r5-kick">ESSENTIALS / DROP 001</span><h2 class="r5-title">O ritmo é nosso.</h2></div>
+          <div class="r5-below"><p>A loja do fã: vitrine, produto, sacola e compra de demonstração.</p><button class="r5-cta" onClick="{{abrirLoja}}">Ver a loja do fã</button></div>
+        </div>
+        <button onClick="{{verOperacao}}" style="align-self:flex-start;min-height:44px;border:0;background:transparent;padding:0;font-size:14px;font-weight:600;color:#17181A;text-decoration:underline;font-family:inherit">Ver como os pedidos são operados</button>
+      </section>
+    </sc-if>
+    <sc-if value="{{s6}}" hint-placeholder-val="{{ false }}">
+      <section class="br-s6 r5-sec" style="padding:6px 18px 20px;display:flex;flex-direction:column;gap:14px">
+        <sc-if value="{{opsPainel}}" hint-placeholder-val="{{ false }}"><h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:27px;line-height:1.08;letter-spacing:-.03em">Seu painel de vendas e estoque.</h2><p style="margin:0;font-size:14px;line-height:1.5;color:#3B3D42">É o que você usa no dia a dia: o que vendeu, o que resta e quando repor. Dados demonstrativos da RITMO 5K.</p></sc-if>
+        <sc-if value="{{opsJornada}}" hint-placeholder-val="{{ true }}"><h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:27px;line-height:1.08;letter-spacing:-.03em">Da sua loja à entrega.</h2><p style="margin:0;font-size:14px;line-height:1.5;color:#3B3D42">Veja como funciona um pedido de um produto da sua coleção. A RITMO 5K é o projeto autoral que usamos para demonstrar essa jornada.</p></sc-if>
+        <div class="br-tabs" role="tablist" style="display:flex;gap:6px">
+          <sc-for list="{{opsTabs}}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="flex:1;min-height:44px;border-radius:999px;border:0;background:{{t.bg}};color:{{t.fg}};font-size:13px;font-weight:700">{{t.label}}</button></sc-for>
+        </div>
+        <sc-if value="{{opsJornada}}" hint-placeholder-val="{{ true }}">
+          <div class="br-2c">
+          <div style="background:#ffffff;border-radius:16px;padding:16px;display:flex;flex-direction:column">
+            <sc-for list="{{jornada}}" as="j" hint-placeholder-count="6">
+              <div style="display:flex;gap:12px">
+                <div style="display:flex;flex-direction:column;align-items:center;flex:none"><span style="width:30px;height:30px;border-radius:999px;background:{{j.bg}};color:{{j.fg}};font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center">{{j.n}}</span><span style="width:2px;flex:1;min-height:12px;background:{{j.linha}}"></span></div>
+                <div style="padding-bottom:12px;display:flex;flex-direction:column;gap:3px"><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong style="font-size:14px">{{j.t}}</strong><span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:{{j.quemBg}};color:{{j.quemFg}}">{{j.quem}}</span></span><span style="font-size:13px;line-height:1.45;color:#3B3D42">{{j.d}}</span></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#17181A;color:#ffffff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#FFD100">DEPOIS DA ARTE APROVADA, EM PARALELO</span>
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>Loja, tema e materiais</span><span style="font-family:'JetBrains Mono',monospace">previsto: até 15 dias úteis</span></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>Produção do 1º lote</span><span style="font-family:'JetBrains Mono',monospace">15 dias (tabela da Flic)</span></div>
+            <span style="font-size:11px;line-height:1.45;color:#C9CED6">Prazos de referência. Os prazos finais, a forma de entrega e os avisos ao fã vão na sua proposta.</span>
+          </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{opsPainel}}" hint-placeholder-val="{{ false }}">
+          <div class="br-2c">
+          <div style="background:#ffffff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:15px">Painel RITMO 5K · mês típico</strong><span style="font-size:11px;font-weight:700;color:#6B4E00;background:#FFF1C7;padding:4px 8px;border-radius:999px">valores demonstrativos</span></div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+              <div style="background:#F7F4EE;border-radius:10px;padding:10px"><span style="font-size:11px;color:#5C5F66">Vendas no mês</span><p style="margin:2px 0 0;font-family:'JetBrains Mono',monospace;font-size:14px">{{painel.pecas}}</p><span style="font-size:11px;color:#5C5F66">{{painel.pedidos}} pedidos</span></div>
+              <div style="background:#F7F4EE;border-radius:10px;padding:10px"><span style="font-size:11px;color:#5C5F66">Estoque</span><p style="margin:2px 0 0;font-family:'JetBrains Mono',monospace;font-size:14px">{{painel.estoqueTotal}}</p><span style="font-size:11px;color:#5C5F66">peças restantes</span></div>
+            </div>
+            <span style="font-size:12px;line-height:1.45;color:#5C5F66">Vendas e pedidos mostram o que está girando e quando vale divulgar de novo.</span>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:12px;font-weight:700">Estoque por peça</span>
+              <span style="font-size:12px;line-height:1.45;color:#5C5F66">Mostra qual peça repor primeiro.</span>
+              <sc-for list="{{painelEstoque}}" as="pe" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="width:104px;flex:none">{{pe.nome}}</span><span style="flex:1;height:10px;background:#EEEAE2;border-radius:5px;overflow:hidden"><span style="display:block;height:10px;width:{{pe.pct}};background:{{pe.cor}}"></span></span><span style="width:58px;text-align:right;font-family:'JetBrains Mono',monospace">{{pe.txt}}</span></div></sc-for>
+            </div>
+            <details style="border:1px solid #E6E1D7;border-radius:12px;padding:12px;font-size:12px"><summary style="font-size:13px;font-weight:700;cursor:pointer;min-height:28px">Valores ilustrativos do mês (opcional)</summary><div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:13px">Financeiro do mês</strong><span style="font-size:11px;font-weight:700;color:#6B4E00;background:#FFF1C7;padding:3px 8px;border-radius:999px">detalhado na sua proposta</span></div>
+              <div style="display:flex;justify-content:space-between"><span>Faturamento bruto</span><span style="font-family:'JetBrains Mono',monospace">{{painel.bruto}}</span></div>
+              <div style="display:flex;justify-content:space-between"><span>(−) Impostos, pagamento e perdas</span><span style="font-family:'JetBrains Mono',monospace">{{painel.deducoes}}</span></div>
+              <div style="display:flex;justify-content:space-between"><span>(−) Despacho (separação, embalagem e etiqueta)</span><span style="font-family:'JetBrains Mono',monospace">{{painel.ful}}</span></div>
+              <div style="display:flex;justify-content:space-between"><span>(−) Mensalidade {{planoNome}}</span><span style="font-family:'JetBrains Mono',monospace">{{painel.mensal}}</span></div>
+              <div style="display:flex;justify-content:space-between;font-weight:700;border-top:1px solid #E6E1D7;padding-top:6px"><span>Saldo do mês para você</span><span style="font-family:'JetBrains Mono',monospace">{{painel.saldo}}</span></div>
+              <span style="font-size:11px;line-height:1.45;color:#5C5F66">Sem o estoque, que já foi pago antes. Como o valor das vendas chega até você vai detalhado na sua proposta.</span>
+            </div></details>
+            <div style="background:#FFF6CC;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45"><strong>Reposição:</strong> {{painel.reposicao}}</div>
+            <div style="background:#EEF6DC;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45"><strong>Expansão:</strong> {{painel.expansao}}</div>
+          </div>
+          <p style="margin:0;font-size:12px;line-height:1.5;color:#5C5F66">Valores demonstrativos, calculados com a coleção e o ritmo escolhidos nesta apresentação (mês típico, depois do 1º mês de venda). O painel acompanha a loja desde o 1º dia; não é uma etapa a mais.</p>
+          </div>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{s7}}" hint-placeholder-val="{{ false }}">
+      <section class="r5-sec br-s7" style="padding:6px 18px 20px;display:flex;flex-direction:column;gap:12px">
+        <div class="br-col br-head">
+        <h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:27px;line-height:1.06;letter-spacing:-.03em">Quanto sua coleção pode gerar.</h2>
+        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;color:#3B3D42">Quantas peças você quer simular por mês?</span><div style="display:flex;gap:6px"><sc-for list="{{ritmos}}" as="r" hint-placeholder-count="3"><button onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="flex:1;min-height:44px;border-radius:10px;border:{{r.border}};background:{{r.bg}};font-size:13px;font-weight:600;color:#17181A">{{r.label}}</button></sc-for></div></div>
+        </div>
+        <div class="br-col br-g1">
+        <div style="background:#0F1A2B;color:#ffffff;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:13px;font-weight:700;color:#ffffff">{{ganhoResLabel}}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:38px;line-height:1.1;color:#C8F031">{{ganhoResTxt}}</span>
+          <span style="font-size:14px;line-height:1.45;color:#ffffff;font-weight:600">{{ganhoPrazo}}</span>
+          <sc-if value="{{ganhoSemanaOn}}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;line-height:1.45;color:#C9CED6">{{ganhoSemana}}</span></sc-if>
+          <span style="font-size:13px;line-height:1.5;color:#C9CED6;border-top:1px solid #22324A;padding-top:8px;margin-top:2px">{{ganhoResSub}}</span>
+        </div>
+        </div>
+        <div class="br-col br-g2">
+        <div style="background:#ffffff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:12px;color:#5C5F66">Faturamento estimado do 1º lote</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:18px">{{ganhoFatTxt}}</span>
+          <span style="font-size:12px;line-height:1.45;color:#5C5F66">{{ganhoFatSub}}</span>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.5;color:#5C5F66">Simulação de vendas. O resultado varia conforme o ritmo de venda.</p>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{s8}}" hint-placeholder-val="{{ false }}">
+      <section class="br-s8 r5-sec" style="padding:6px 18px 20px;display:flex;flex-direction:column;gap:12px;max-width:720px">
+        <div class="br-col br-head">
+        <h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:27px;line-height:1.06;letter-spacing:-.03em">Sua proposta para começar.</h2>
+        <p style="margin:0;font-size:15px;line-height:1.5;color:#3B3D42">Uma coleção com a sua marca, uma loja para sua comunidade comprar e um painel para você acompanhar as vendas.</p>
+        </div>
+        <div class="br-col br-b1">
+        <div style="background:#ffffff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#5C5F66">1 · SEU PLANO MENSAL</span>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><strong style="font-size:20px;font-family:'Hanken Grotesk',sans-serif">{{planoNome}}</strong><span style="font-family:'JetBrains Mono',monospace;font-size:16px;white-space:nowrap">{{mensalTxt}}/mês</span></div>
+          <span style="font-size:14px;line-height:1.5;color:#3B3D42">{{planoResumo}}</span>
+          <span style="font-size:12px;line-height:1.45;color:#5C5F66">O escopo completo do plano vai na sua proposta.</span>
+          <sc-if value="{{avisoScale}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:13px;line-height:1.45;color:#6B4E00;background:#FFF1C7;border-radius:10px;padding:8px 10px">O CoLab Scale é sob consulta e não entra na simulação. A simulação voltou para o Start.</span></sc-if>
+          <button onClick="{{toggleComparar}}" aria-expanded="{{comparar}}" aria-controls="comparar-planos" style="align-self:flex-start;min-height:44px;border:0;background:transparent;padding:0;font-size:14px;font-weight:700;color:#17181A;text-decoration:underline;text-underline-offset:3px;font-family:inherit;text-align:left">{{compararTxt}}</button>
+          <sc-if value="{{comparar}}" hint-placeholder-val="{{ false }}">
+          <div id="comparar-planos" style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;line-height:1.45;color:#5C5F66">Toque num plano para escolher. A escolha vale para o resumo abaixo e para a simulação de ganhos. O escopo completo de cada plano vai na sua proposta.</span>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{planos}}" as="pl" hint-placeholder-count="3">
+            <button onClick="{{pl.pick}}" aria-pressed="{{pl.on}}" style="text-align:left;background:#ffffff;border:{{pl.border}};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px">
+              <span style="display:flex;justify-content:space-between;align-items:baseline;width:100%"><strong style="font-size:15px;color:#17181A">{{pl.nome}}</strong><span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#17181A">{{pl.precoTxt}}/mês</span></span>
+              <span style="font-size:12px;line-height:1.45;color:#3B3D42">{{pl.texto}}</span>
+            </button>
+          </sc-for>
+            <div style="border:1px dashed #BDB6A8;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:#FBFAF7">
+              <span style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><strong style="font-size:15px">{{planoConsulta.nome}}</strong><span style="font-size:13px;font-weight:700;color:#3B3D42">{{planoConsulta.status}}</span></span>
+              <span style="font-size:13px;line-height:1.45;color:#3B3D42">{{planoConsulta.texto}} Não entra na simulação.</span>
+              <span style="font-size:12px;line-height:1.45;color:#5C5F66">Para conversar sobre o Scale, toque em “Receber minha proposta”.</span>
+            </div>
+        </div>
+          </div>
+          </sc-if>
+        </div>
+        </div>
+        <div class="br-col br-b2">
+        <div style="background:#ffffff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#5C5F66">2 · SEU PRIMEIRO LOTE</span>
+          <strong style="font-size:20px;font-family:'Hanken Grotesk',sans-serif">{{loteResumo}}</strong>
+          <sc-for list="{{itensProposta}}" as="ip" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#17181A;border-top:1px solid #ECE8E0;padding-top:6px"><span>{{ip.nome}}</span><span style="font-family:'JetBrains Mono',monospace">{{ip.q}} peças</span></div></sc-for>
+          <button onClick="{{ajustarLotes8}}" style="align-self:flex-start;min-height:44px;border:0;background:transparent;padding:0;font-size:14px;font-weight:700;color:#17181A;text-decoration:underline;text-underline-offset:3px;font-family:inherit;text-align:left">Editar produtos e quantidades</button>
+        </div>
+        </div>
+        <div class="br-col br-b3">
+        <div style="background:#17181A;color:#ffffff;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#FFD100">3 · RESUMO DA PROPOSTA</span>
+          <div class="br-resumo" style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',monospace;font-size:30px;color:#FFD100">{{invTxt}}</span><span style="font-size:15px;font-weight:600">para começar</span></span><span style="font-size:13px;line-height:1.45;color:#C9CED6">1º lote {{compraTxt}} + projeto de lançamento {{implTotalTxt}}</span></div>
+            <div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid #33353A;padding-top:10px"><span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',monospace;font-size:24px">{{mensalTxt}}/mês</span><span style="font-size:15px;font-weight:600">com a loja no ar</span></span><span style="font-size:13px;line-height:1.45;color:#C9CED6">Plano {{planoNome}}. Despacho e armazenagem em “Ver taxas e detalhes”; o frete é pago pelo fã.</span></div>
+          </div>
+        </div>
+        </div>
+        <div class="br-col br-links">
+        <div style="display:flex;flex-wrap:wrap;gap:0 22px"><button onClick="{{toggleDetalhes08}}" aria-expanded="{{detalhes08}}" aria-controls="taxas-detalhes" style="min-height:44px;border:0;background:transparent;padding:0;font-size:14px;font-weight:700;color:#17181A;text-decoration:underline;text-underline-offset:3px;font-family:inherit;text-align:left">{{detalhes08Txt}}</button><button onClick="{{verGanhos}}" style="min-height:44px;border:0;background:transparent;padding:0;font-size:14px;font-weight:700;color:#17181A;text-decoration:underline;text-underline-offset:3px;font-family:inherit;text-align:left">Ver meus ganhos com esta configuração</button></div>
+        </div>
+        <sc-if value="{{detalhes08}}" hint-placeholder-val="{{ false }}">
+        <div id="taxas-detalhes" class="br-col br-det">
+        <h3 style="margin:10px 0 0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:20px;line-height:1.2">Taxas e detalhes</h3>
+        <div style="background:#17181A;color:#ffffff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#FFD100">PAGAMENTO INICIAL</span>
+          <sc-for list="{{itensProposta}}" as="ip" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#D7DBE0"><span>{{ip.nome}} · {{ip.q}} peças</span><span style="font-family:'JetBrains Mono',monospace">{{ip.valor}}</span></div></sc-for>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#ffffff;border-top:1px solid #33353A;padding-top:6px"><span>1º lote · {{pecasTxt}} peças</span><span style="font-family:'JetBrains Mono',monospace">{{compraTxt}}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#ffffff"><span>{{implLinha}}</span><span style="font-family:'JetBrains Mono',monospace">{{implTotalTxt}}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid #33353A;padding-top:8px"><strong style="font-size:14px">Investimento inicial</strong><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#FFD100">{{invTxt}}</span></div>
+        </div>
+        <div style="background:#ffffff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#5C5F66">DEPOIS, COM A LOJA NO AR</span>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span><strong>Todo mês</strong> · plano {{planoNome}} (selecionado)</span><span style="font-family:'JetBrains Mono',monospace;white-space:nowrap">{{mensalTxt}}/mês</span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span><strong>Despacho por pedido</strong> · separação, embalagem e etiqueta</span><span style="font-family:'JetBrains Mono',monospace;white-space:nowrap">R$ 11,90</span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span><strong>Por item</strong> além do 1º no mesmo pedido</span><span style="font-family:'JetBrains Mono',monospace;white-space:nowrap">R$ 1,90</span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span><strong>Armazenagem</strong> · só acima da franquia do plano</span><span style="font-family:'JetBrains Mono',monospace;white-space:nowrap">R$ 8/caixa/mês</span></div>
+        </div>
+        <div style="background:#ffffff;border-radius:14px;display:flex;flex-direction:column">
+          <sc-for list="{{detalhesProposta}}" as="dp" hint-placeholder-count="5">
+            <details style="padding:12px 14px;border-bottom:1px solid #ECE8E0;font-size:12px;line-height:1.55;color:#3B3D42"><summary style="font-size:14px;font-weight:700;color:#17181A;cursor:pointer;min-height:28px">{{dp.titulo}}</summary>
+              <ul style="margin:8px 0 0;padding-left:16px"><sc-for list="{{dp.itens}}" as="it" hint-placeholder-count="4"><li>{{it}}</li></sc-for></ul>
+            </details>
+          </sc-for>
+        </div>
+        <p style="margin:0;font-size:12px;line-height:1.5;color:#3B3D42;background:#FFF6CC;border-radius:10px;padding:10px 12px">Preço da Flic por lote já com a personalização. O preço ao fã é uma sugestão: quem define o preço final é você. Os valores do dia e as condições vão na sua proposta individual.</p>
+        <h3 style="margin:10px 0 0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:20px;line-height:1.2">Como a simulação chega a esses números</h3>
+        <p class="br-full" style="margin:0;font-size:13px;line-height:1.5;color:#3B3D42">Apoio à proposta, com a mesma simulação da etapa anterior: {{ritmoTxt}} peças por mês e o plano {{planoNome}}.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <sc-for list="{{kpis}}" as="k" hint-placeholder-count="2"><div style="background:{{k.bg}};color:{{k.fg}};border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;line-height:1.35;color:{{k.fgMuted}}">{{k.l}}</span><span style="font-family:'JetBrains Mono',monospace;font-size:19px">{{k.v}}</span></div></sc-for>
+        </div>
+        <div style="background:#0F1A2B;color:#ffffff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:12px;color:#C9CED6">Caixa acumulado mês a mês, já pagando as reposições</span>
+          <div aria-label="Caixa acumulado mês a mês" style="display:flex;align-items:stretch;gap:3px;height:110px">
+            <sc-for list="{{barras}}" as="b" hint-placeholder-count="18"><div style="flex:1;display:flex;flex-direction:column"><div style="flex:1;display:flex;align-items:flex-end"><span style="display:block;width:100%;height:{{b.pos}};background:#C8F031;border-radius:2px 2px 0 0"></span></div><div style="height:1px;background:#5B6B82"></div><div style="flex:1;display:flex;align-items:flex-start"><span style="display:block;width:100%;height:{{b.neg}};background:{{b.negCor}};border-radius:0 0 2px 2px"></span></div></div></sc-for>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#C9CED6"><span>mês 1</span><span>{{reposLegenda}}</span><span>18</span></div>
+        </div>
+        <details id="memoria-calculo" style="scroll-margin-top:12px;background:#ffffff;border-radius:12px;padding:12px 14px;font-size:13px;color:#17181A"><summary style="font-weight:700;cursor:pointer;min-height:28px">Memória de cálculo do 1º lote</summary>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px"><sc-for list="{{dre}}" as="d" hint-placeholder-count="12"><div style="display:flex;justify-content:space-between;gap:10px;{{d.estilo}}"><span>{{d.l}}</span><span style="font-family:'JetBrains Mono',monospace;white-space:nowrap">{{d.v}}</span></div></sc-for></div>
+        </details>
+        <details id="premissas-simulacao" style="background:#ffffff;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.55;color:#3B3D42"><summary style="font-weight:700;color:#17181A;cursor:pointer;min-height:28px">Premissas de venda, reposição e caixa</summary>
+          <ul style="margin:8px 0 0;padding-left:16px"><sc-for list="{{premissas}}" as="pm" hint-placeholder-count="8"><li>{{pm}}</li></sc-for></ul>
+        </details>
+        </div>
+        </sc-if>
+        <div class="br-faq" style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+          <h3 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:20px;line-height:1.2">Perguntas frequentes</h3>
+          <div style="background:#ffffff;border-radius:14px;display:flex;flex-direction:column">
+            <sc-for list="{{faq}}" as="fq" hint-placeholder-count="12">
+              <details style="padding:12px 14px;border-bottom:1px solid #ECE8E0;font-size:14px;line-height:1.55;color:#3B3D42"><summary style="font-size:15px;font-weight:700;color:#17181A;cursor:pointer;min-height:28px">{{fq.p}}</summary><p style="margin:8px 0 0">{{fq.r}}</p></details>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{s9}}" hint-placeholder-val="{{ false }}">
+      <section class="br-s9 r5-sec" style="padding:28px 22px 20px;display:flex;flex-direction:column;gap:16px;max-width:640px">
+        <div class="br-col br-g1">
+        <span style="width:56px;height:56px;border-radius:16px;background:#FFD100;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17181A" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+        <h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:30px;line-height:1.05;letter-spacing:-.03em">Seu pedido de proposta.</h2>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#17181A;background:#FFF6CC;border-radius:12px;padding:12px 14px"><strong>Para receber a sua proposta, fale com a gente.</strong> Responda a mensagem em que você recebeu este link ou chame o Jorge no Instagram. A proposta chega com a configuração que você montou. Nada é enviado ou cobrado por esta página.</p>
+        <a href="https://www.instagram.com/jorgeandrade.jr/" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;min-height:48px;display:inline-flex;align-items:center;padding:0 18px;border-radius:14px;background:#17181A;color:#ffffff;font-weight:700;font-size:15px;text-decoration:none">Chamar @jorgeandrade.jr no Instagram</a>
+        </div>
+        <div class="br-col br-g2">
+        <div style="background:#ffffff;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+          <strong style="font-size:14px">A configuração que você montou (simulação)</strong>
+          <sc-for list="{{itensProposta}}" as="ip" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#3B3D42"><span>{{ip.nome}} · {{ip.q}} peças</span><span style="font-family:'JetBrains Mono',monospace">{{ip.valor}}</span></div></sc-for>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#3B3D42"><span>{{implLinha}}</span><span style="font-family:'JetBrains Mono',monospace">{{implTotalTxt}}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;border-top:1px solid #ECE8E0;padding-top:6px"><span>Investimento inicial</span><span style="font-family:'JetBrains Mono',monospace">{{invTxt}}</span></div>
+          <span style="font-size:13px;color:#3B3D42">Plano {{planoNome}} · {{mensalTxt}}/mês · simulação com {{ritmoTxt}} peças por mês</span>
+        </div>
+        </div>
+        <div class="br-col br-g3">
+        <div style="background:#ffffff;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+          <strong style="font-size:14px">Como seguem a proposta e o aceite</strong>
+          <span style="font-size:14px;line-height:1.55;color:#3B3D42">A proposta individual confirma com você escopo, lote, prazos, condições e a prova física das peças. O aceite fica registrado e o pagamento vem depois, em etapa separada. Nada é cobrado por esta página; o contrato formaliza tudo.</span>
+        </div>
+        <span style="font-size:12px;color:#5C5F66">A seleção continua aqui: dá para rever a proposta e ajustar lotes ou plano.</span>
+        <button onClick="{{voltarInicio}}" style="align-self:flex-start;min-height:44px;border:0;background:transparent;padding:0;font-size:14px;font-weight:700;color:#17181A;text-decoration:underline;font-family:inherit">Voltar ao início da apresentação</button>
+        </div>
+      </section>
+    </sc-if>
+  </main>
+
+  <footer class="br-pad br-foot" style="flex:none;padding:10px 18px 16px;display:flex;flex-wrap:wrap;gap:10px;background:{{pageBg}};border-top:1px solid {{footLine}}">
+    <sc-if value="{{s8}}" hint-placeholder-val="{{ false }}"><span class="br-fnote" style="flex-basis:100%;font-size:12px;line-height:1.4;color:#5C5F66">Ação demonstrativa: nada é enviado, cobrado ou contratado.</span></sc-if>
+    <sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}"><button class="br-back" onClick="{{back}}" style="width:96px;min-height:52px;border-radius:14px;border:1px solid {{backBorder}};background:transparent;color:{{headFg}};font-weight:600;font-size:14px">Voltar</button></sc-if>
+    <button class="br-cta" onClick="{{next}}" style="flex:1;min-height:52px;border-radius:14px;border:0;background:{{ctaBg}};color:{{ctaFg}};font-weight:700;font-size:15px">{{ctaTxt}}</button>
+  </footer>
+</sc-if>
+
+<sc-if value="{{lojaAberta}}" hint-placeholder-val="{{ false }}">
+  <div style="flex:1;min-height:0;{{lojaScroll}};background:#ffffff;font-family:Montserrat,system-ui,sans-serif;color:#1a1a1a">
+    <div style="background:#0F1A2B;color:#ffffff;font-size:11px;font-weight:600;text-align:center;padding:7px 16px">Loja de demonstração RITMO 5K</div>
+    <header class="br-pad" style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 16px;border-bottom:1px solid #e3e5e8;background:#ffffff">
+      <button onClick="{{lojaHome}}" aria-label="RITMO 5K, início" style="display:flex;align-items:center;border:0;background:transparent;padding:0;min-height:44px"><img src="img/76e6cc2fee84b92441910b66f23187a9.svg" alt="RITMO 5K" width="677" height="194" style="height:30px;width:auto;display:block"></button>
+      <button onClick="{{lojaSacola}}" aria-label="Sacola, {{sacolaQtd}} itens" style="width:44px;height:44px;border:0;background:transparent;position:relative;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span style="position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:999px;background:#C8F031;color:#0F1A2B;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">{{sacolaQtd}}</span></button>
+    </header>
+
+    <sc-if value="{{lojaEmHome}}" hint-placeholder-val="{{ true }}">
+      <section>
+        <div class="r5-hero r5-clip"><img class="r5-art only-m" src="img/85d2f97892e3fe3dc49483243b7acb5d.webp" alt="Pace Cap, Endurance 1000 e Recovery Cup pretos, juntos numa pista ao amanhecer. Simulação digital." width="1086" height="1448"><img class="r5-art only-d" src="img/7401241daf5d344ec9740219a14cd40d.webp" alt="Pace Cap, Endurance 1000 e Recovery Cup pretos, juntos numa pista ao amanhecer. Simulação digital." width="1672" height="941"><span class="r5-tagm">simulação digital</span><div class="r5-txt"><img class="r5-logo" src="img/733537f423b2fc1e2156691a53cdcf60.svg" alt="RITMO 5K"><span class="r5-kick">ESSENTIALS / DROP 001</span><h1 class="r5-title">O RITMO<br>É NOSSO.</h1><p class="r5-sub">Dentro e fora da corrida.</p></div></div>
+      </section>
+      <section class="r5-sec" style="padding:22px 16px 8px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:20px;font-weight:800">Essentials · Drop 001</h2><span style="font-size:12px;color:#5a5f64">{{lojaQtdTxt}}</span></div>
+        <sc-if value="{{semPrecos}}" hint-placeholder-val="{{ true }}"><button onClick="{{explorarCompra}}" style="align-self:flex-start;min-height:44px;border:0;background:transparent;padding:0;font-size:13px;font-weight:700;color:#1a1a1a;text-decoration:underline;font-family:inherit">Explorar a compra simulada (mostra os preços ao fã)</button></sc-if>
+        <sc-if value="{{comPrecos}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5a5f64">Preços ao fã nesta simulação.</span></sc-if>
+        <div class="r5-vit">
+          <sc-for list="{{vitrine}}" as="c" hint-placeholder-count="3"><button onClick="{{c.abrir}}" style="border:0;background:#ffffff;padding:0;text-align:left;display:flex;flex-direction:column;gap:6px;font-family:inherit"><span style="position:relative;display:block;width:100%"><img src="{{c.img}}" alt="{{c.alt}}" style="width:100%;aspect-ratio:4/5;object-fit:contain;border-radius:10px;background:#ffffff;border:1px solid #EEF0F2;box-sizing:border-box;display:block"><span style="position:absolute;left:8px;bottom:8px;background:rgba(15,26,43,.82);color:#ffffff;font-size:10px;padding:3px 7px;border-radius:999px;font-family:Inter,sans-serif">simulação</span></span><span style="font-size:13px;color:#2b2f33;line-height:1.3">{{c.nome}}</span><strong style="font-size:14px;color:#1a1a1a">{{c.precoVitrine}}</strong></button></sc-for>
+        </div>
+      </section>
+      <section class="r5-wide" style="margin:16px 16px 0;border-radius:16px;overflow:hidden;background:#0F1A2B;color:#ffffff">
+        <div style="position:relative"><img class="r5-colc" src="img/6f3ccc29754d49bec9dcdb1001222cd3.webp" alt="Pace Cap, Endurance 1000 e Recovery Cup pretos, juntos numa pista ao amanhecer. Simulação digital." width="1200" height="960" style="width:100%;height:auto;display:block"><span class="r5-tag">simulação digital</span></div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#C8F031">DO TREINO AO CAFÉ</span><strong style="font-size:18px;line-height:1.25">O treino acaba. A conversa continua.</strong><span style="font-size:13px;line-height:1.5;color:#C9CED6">Pace Cap, Endurance 1000 e Recovery Cup: peças para o ritual inteiro, não só para os 5 km.</span></div>
+      </section>
+      <section style="padding:22px 16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;border-radius:10px;background:#f2f3f5;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2b2f33" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><strong style="font-size:14px">Pix ou cartão</strong><p style="margin:2px 0 0;font-size:13px;color:#5a5f64">Pix e cartão. Nesta demonstração nada é cobrado.</p></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;border-radius:10px;background:#f2f3f5;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2b2f33" stroke-width="2" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><div><strong style="font-size:14px">Envio</strong><p style="margin:2px 0 0;font-size:13px;color:#5a5f64">Opções e prazos aparecem na sacola, pelo CEP. Nesta prévia, valores de exemplo.</p></div></div>
+      </section>
+      <footer style="background:#0F1A2B;color:#C9CED6;padding:22px 16px 90px;display:flex;flex-direction:column;gap:10px;font-size:12px;line-height:1.6">
+        <span style="font-weight:800;font-size:15px;color:#ffffff;letter-spacing:.06em">RITMO 5K</span>
+        <span>Clube de corrida.</span>
+        <span>Operação: Flic CoLab, Curitiba (PR).</span>
+      </footer>
+    </sc-if>
+
+    <sc-if value="{{lojaEmProduto}}" hint-placeholder-val="{{ false }}">
+      <section class="r5-pdp">
+        <div style="display:flex;flex-direction:column">
+          <div style="position:relative"><img class="r5-pdp-img" src="{{fotoAtual}}" alt="{{fotoAlt}}" style="width:100%;height:400px;object-fit:contain;display:block;background:{{fotoBg}}"><span style="position:absolute;top:10px;right:10px;background:rgba(15,26,43,.82);color:#ffffff;font-size:11px;padding:4px 9px;border-radius:999px;font-family:Inter,sans-serif">{{fotoTag}}</span></div>
+          <div style="display:flex;gap:8px;padding:10px 16px 0">
+            <sc-for list="{{galeria}}" as="g" hint-placeholder-count="3"><button onClick="{{g.pick}}" aria-label="{{g.rotulo}}" aria-pressed="{{g.on}}" style="width:64px;height:64px;padding:0;border-radius:10px;border:{{g.border}};overflow:hidden;background:{{g.bg}}"><img src="{{g.src}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></button></sc-for>
+          </div>
+          <span style="padding:6px 16px 0;font-size:12px;line-height:1.45;color:#5a5f64">{{fotoLegenda}}</span>
+        </div>
+        <div style="padding:14px 16px 100px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.14em;color:#4B6B00">ESSENTIALS · DROP 001</span>
+          <h1 style="margin:0;font-size:24px;line-height:1.15;font-weight:800">{{prodAtual.nome}}</h1>
+          <sc-if value="{{comPrecos}}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:24px;font-weight:800">{{prodAtual.varejoTxt}}</span><span style="font-size:12px;color:#5a5f64">preço ao fã nesta simulação</span></span></sc-if>
+          <button onClick="{{addSacola}}" style="min-height:52px;border-radius:12px;border:0;background:#0F1A2B;color:#ffffff;font-weight:800;font-size:15px;font-family:inherit">Colocar na sacola</button>
+          <sc-if value="{{semPrecos}}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;line-height:1.45;color:#5a5f64">Ao colocar na sacola, você entra na compra simulada e vê os preços ao fã.</span></sc-if>
+          <p style="margin:0;font-size:15px;line-height:1.6;color:#3b3f44">{{prodAtual.copy}}</p>
+          <div style="border:1px solid #e3e5e8;border-radius:12px;display:flex;flex-direction:column">
+            <button onClick="{{toggleFicha}}" aria-expanded="{{fichaAberta}}" aria-controls="sobre-peca" style="min-height:48px;border:0;background:transparent;padding:0 12px;display:flex;justify-content:space-between;align-items:center;font-family:inherit;font-size:14px;font-weight:700;color:#17181A">Sobre a peça <span aria-hidden="true">{{fichaSeta}}</span></button>
+            <sc-if value="{{fichaAberta}}" hint-placeholder-val="{{ false }}"><div id="sobre-peca" style="padding:0 12px 12px"><dl class="r5-dl"><sc-for list="{{prodAtual.ficha}}" as="f" hint-placeholder-count="5"><dt>{{f.l}}</dt><dd>{{f.v}}</dd></sc-for></dl></div></sc-if>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{lojaEmSacola}}" hint-placeholder-val="{{ false }}">
+      <section class="br-narrow r5-sec" style="padding:18px 16px 100px;display:flex;flex-direction:column;gap:14px;max-width:720px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h1 style="margin:0;font-size:22px;font-weight:800">Sua sacola</h1><span style="font-size:11px;font-weight:700;color:#6B4E00;background:#FFF1C7;padding:4px 9px;border-radius:999px">simulação</span></div>
+        <sc-if value="{{temSacola}}" hint-placeholder-val="{{ true }}">
+          <sc-for list="{{itensSacola}}" as="si" hint-placeholder-count="2">
+            <div style="display:flex;gap:12px;align-items:center;border:1px solid #e3e5e8;border-radius:12px;padding:10px">
+              <img src="{{si.img}}" alt="" style="width:64px;height:80px;object-fit:contain;background:#ffffff;border-radius:8px;flex:none">
+              <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0">
+                <div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:14px;line-height:1.3">{{si.nome}}</strong><span style="font-size:14px;font-weight:700;white-space:nowrap">{{si.totalTxt}}</span></div>
+                <span style="font-size:12px;color:#5a5f64">{{si.unitTxt}} cada</span>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <button onClick="{{si.menos}}" aria-label="{{si.menosLabel}}" style="width:40px;height:40px;border-radius:8px;border:1px solid #d5d8dc;background:#ffffff;font-size:18px;font-weight:700;color:#1a1a1a">−</button>
+                  <span aria-live="polite" style="min-width:28px;text-align:center;font-weight:700">{{si.qtd}}</span>
+                  <button onClick="{{si.mais}}" aria-label="{{si.maisLabel}}" style="width:40px;height:40px;border-radius:8px;border:1px solid #d5d8dc;background:#ffffff;font-size:18px;font-weight:700;color:#1a1a1a">+</button>
+                  <button onClick="{{si.remover}}" style="margin-left:auto;min-height:40px;border:0;background:transparent;font-size:12px;color:#5a5f64;text-decoration:underline;font-family:inherit">Remover</button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+          <div style="border:1px solid #e3e5e8;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px">
+            <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>{{subtotalTxt}}</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>Frete estimado</span><span>{{freteTxt}}</span></div>
+            <div style="display:flex;gap:8px"><input readonly value="80000-000" aria-label="CEP de exemplo" style="flex:1;min-width:0;min-height:44px;border-radius:10px;border:1px solid #d5d8dc;padding:0 12px;font-size:14px;font-family:inherit;color:#5a5f64"><button onClick="{{calcFrete}}" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #0F1A2B;background:#ffffff;color:#0F1A2B;font-weight:700;font-size:13px;font-family:inherit">Estimar frete</button></div>
+            <sc-if value="{{freteVisivel}}" hint-placeholder-val="{{ false }}">
+              <sc-for list="{{fretes}}" as="fr" hint-placeholder-count="2"><button onClick="{{fr.pick}}" aria-pressed="{{fr.on}}" style="min-height:48px;border-radius:10px;border:{{fr.border}};background:#ffffff;display:flex;justify-content:space-between;align-items:center;padding:0 12px;font-family:inherit;font-size:13px;color:#1a1a1a"><span>{{fr.nome}}</span><span style="font-weight:700">{{fr.valorTxt}}</span></button></sc-for>
+            </sc-if>
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:17px;border-top:1px solid #e3e5e8;padding-top:8px"><span>Total</span><span>{{totalTxt}}</span></div>
+            <span style="font-size:11px;line-height:1.45;color:#5a5f64">Simulação: CEP e frete de exemplo. Na loja real, o frete sai da tabela por peso e CEP.</span>
+          </div>
+          <button onClick="{{irCheckout}}" style="min-height:52px;border-radius:12px;border:0;background:#C8F031;color:#0F1A2B;font-weight:800;font-size:15px;font-family:inherit">Continuar para o pagamento</button>
+        </sc-if>
+        <sc-if value="{{semSacola}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#5a5f64">A sacola está vazia. Abra um produto na vitrine.</p><button onClick="{{lojaHome}}" style="min-height:48px;border-radius:12px;border:1px solid #1a1a1a;background:#ffffff;font-weight:700;font-family:inherit">Ver a vitrine</button></sc-if>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{lojaEmCheckout}}" hint-placeholder-val="{{ false }}">
+      <section class="br-narrow r5-sec" style="padding:18px 16px 100px;display:flex;flex-direction:column;gap:14px;max-width:720px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h1 style="margin:0;font-size:22px;font-weight:800">Pagamento</h1><span style="font-size:11px;font-weight:700;color:#6B4E00;background:#FFF1C7;padding:4px 9px;border-radius:999px">demonstração</span></div>
+        <div style="border:1px solid #e3e5e8;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#5a5f64">ENTREGA (EXEMPLO)</span><span style="font-size:14px">Ana Exemplo · CEP 80000-000, Curitiba (PR)</span><span style="font-size:13px;color:#3b3f44">{{freteEscolhidoTxt}}</span></div>
+        <div role="radiogroup" aria-label="Forma de pagamento (demonstração)" style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#5a5f64">FORMA DE PAGAMENTO (DEMONSTRAÇÃO)</span>
+          <sc-for list="{{formasPag}}" as="fp" hint-placeholder-count="2"><button role="radio" onClick="{{fp.pick}}" aria-checked="{{fp.on}}" style="min-height:48px;border-radius:12px;border:{{fp.border}};background:#ffffff;text-align:left;padding:0 14px;font-size:14px;font-weight:600;font-family:inherit;color:#1a1a1a">{{fp.label}}</button></sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800"><span>Total</span><span>{{totalTxt}}</span></div>
+        <button onClick="{{pagar}}" style="min-height:52px;border-radius:12px;border:0;background:#0F1A2B;color:#ffffff;font-weight:800;font-size:15px;font-family:inherit">Simular pagamento</button>
+        <span style="font-size:12px;line-height:1.5;color:#5a5f64;text-align:center">Demonstração: nenhum dado é pedido, nenhuma cobrança é feita e nenhum pedido real é criado.</span>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{lojaEmOk}}" hint-placeholder-val="{{ false }}">
+      <section class="br-ok r5-sec" style="padding:40px 20px 110px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;max-width:720px">
+        <span style="width:52px;height:52px;border-radius:14px;background:#C8F031;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F1A2B" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+        <h1 style="margin:0;font-size:24px;font-weight:800;line-height:1.15">Pedido de demonstração concluído.</h1>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#3b3f44">Nada foi cobrado e nenhum pedido real foi criado. Numa loja ativa, a partir daqui a Flic separa, confere, embala e despacha o pedido.</p>
+        <p style="margin:6px 0 0;font-size:14px;line-height:1.5;color:#17181A;font-weight:600">Veja como você acompanharia suas vendas.</p>
+        <button onClick="{{lojaHome}}" style="min-height:44px;border:0;background:transparent;padding:0;font-size:14px;font-weight:600;color:#17181A;text-decoration:underline;text-underline-offset:3px;font-family:inherit">Voltar à vitrine</button>
+      </section>
+    </sc-if>
+  </div>
+  <div class="br-bar" style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;background:#17181A;color:#ffffff;border-radius:16px;padding:6px;font-family:Inter,sans-serif">
+    <sc-if value="{{lojaForaOk}}" hint-placeholder-val="{{ true }}"><button onClick="{{lojaVoltar}}" style="min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #4A4C52;background:transparent;color:#ffffff;font-weight:600;font-size:13px">Voltar</button></sc-if>
+    <sc-if value="{{lojaForaOk}}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;line-height:1.25"><span style="font-size:12px;color:#ffffff;font-weight:600">1 de 2 · Loja do fã</span><span style="font-size:10.5px;color:#C9CED6">Veja como você acompanharia suas vendas</span></span></sc-if>
+    <sc-if value="{{lojaEmOk}}" hint-placeholder-val="{{ false }}"><span style="flex:1;min-width:0;padding-left:8px;font-size:12px;color:#C9CED6">1 de 2 · Loja do fã</span></sc-if>
+    <button onClick="{{verPainel}}" style="min-height:44px;padding:0 14px;border-radius:12px;border:0;background:#FFD100;color:#17181A;font-weight:700;font-size:13px">Ver meu painel</button>
+  </div>
+</sc-if>
+</div>
+</template>
+<script>
+(function () {
+  var tpl = document.getElementById('tpl');
+  var host = document.getElementById('app');
+  var fns = [];
+  var look = function (ctx, expr) { return expr.trim().split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, ctx); };
+  var fill = function (str, ctx) { return str.replace(/\{\{([^}]+)\}\}/g, function (m, e) { var v = look(ctx, e); return v == null ? '' : String(v); }); };
+  var esc = function (x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var escA = function (x) { return x.replace(/&/g, '&amp;').replace(/"/g, '&quot;'); };
+  var VOID = { IMG: 1, BR: 1, META: 1, LINK: 1, INPUT: 1, HR: 1 };
+  function render(node, ctx) {
+    if (node.nodeType === 3) return esc(fill(node.data, ctx));
+    if (node.nodeType !== 1) return '';
+    var kids = function (c2) { var out = ''; for (var c = node.firstChild; c; c = c.nextSibling) out += render(c, c2); return out; };
+    var tag = node.localName;
+    if (tag === 'sc-if') { return look(ctx, node.getAttribute('value').replace(/[{}]/g, '')) ? kids(ctx) : ''; }
+    if (tag === 'sc-for') {
+      var list = look(ctx, node.getAttribute('list').replace(/[{}]/g, '')) || [], as = node.getAttribute('as'), out = '';
+      for (var i = 0; i < list.length; i++) { var c2 = Object.create(ctx); c2[as] = list[i]; out += kids(c2); }
+      return out;
+    }
+    var at = '';
+    for (var j = 0; j < node.attributes.length; j++) {
+      var a = node.attributes[j];
+      if (/^hint-/.test(a.name)) continue;
+      if (/^on/i.test(a.name)) { var f = look(ctx, a.value.replace(/[{}]/g, '')); if (typeof f === 'function') { fns.push(f); at += ' data-on="' + (fns.length - 1) + '"'; } continue; }
+      at += ' ' + a.name + '="' + escA(fill(a.value, ctx)) + '"';
+    }
+    if (VOID[node.tagName]) return '<' + tag + at + '>';
+    if (node.namespaceURI === 'http://www.w3.org/2000/svg' && !node.firstChild) return '<' + tag + at + '/>';
+    return '<' + tag + at + '>' + kids(ctx) + '</' + tag + '>';
+  }
+  function morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.parentNode.replaceChild(b, a); return; }
+    if (a.nodeType === 3) { if (a.data !== b.data) a.data = b.data; return; }
+    if (a.nodeType !== 1) return;
+    var i, at;
+    for (i = a.attributes.length - 1; i >= 0; i--) { at = a.attributes[i].name; if (!b.hasAttribute(at) && !(at === 'open' && a.tagName === 'DETAILS')) a.removeAttribute(at); }
+    for (i = 0; i < b.attributes.length; i++) { at = b.attributes[i]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+    var ac = a.childNodes, bc = Array.prototype.slice.call(b.childNodes);
+    for (i = 0; i < bc.length; i++) { if (i < ac.length) morph(ac[i], bc[i]); else a.appendChild(bc[i]); }
+    while (a.childNodes.length > bc.length) a.removeChild(a.lastChild);
+  }
+  var comp, pend = false, last = null;
+  function draw() {
+    pend = false; fns = [];
+    var vals = comp.renderVals(), html = '';
+    for (var c = tpl.content.firstChild; c; c = c.nextSibling) html += render(c, vals);
+    var box = document.createElement('div'); box.innerHTML = html;
+    if (!host.firstChild) { while (box.firstChild) host.appendChild(box.firstChild); }
+    else { var tmp = document.createElement('div'); while (box.firstChild) tmp.appendChild(box.firstChild); morph(host, (function () { var h = host.cloneNode(false); while (tmp.firstChild) h.appendChild(tmp.firstChild); return h; })()); }
+    var st = comp.state, key = [st.ap, st.step, st.loja, st.prod, st.ops].join('|');
+    if (last !== null && key !== last) { var m = host.querySelectorAll('main, [style*="overflow-y:auto"]'); for (var k = 0; k < m.length; k++) m[k].scrollTop = 0; window.scrollTo(0, 0); }
+    last = key;
+  }
+  window.DCLogic = function (props) { this.props = props || {}; };
+  window.DCLogic.prototype.setState = function (p) { Object.assign(this.state, p); if (!pend) { pend = true; requestAnimationFrame(draw); } };
+  host.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-on]'); if (!el || !host.contains(el)) return;
+    var f = fns[+el.getAttribute('data-on')]; if (f) { e.preventDefault(); f(e); }
+  });
+  window.__startColab = function (Component) { comp = new Component({}); draw(); };
+})();
+</script>
+<script>
+
+var CLASSIF = { prot: 'Protagonista', ident: 'Identidade', comp: 'Complemento' };
+var PRODUTOS = {
+  copo: { nome: 'Recovery Cup', curto: 'Recovery Cup', classif: 'prot', desc: 'Copo térmico de inox, 540 ml, preto', v: 99.90, min: 10, cap: 51, estoqueForn: 6296, estoqueData: '02/12', lots: [10, 20, 30, 50, 100],
+    t: { 10: 90.98, 20: 66.28, 30: 58.79, 50: 50.12, 100: 42.22 },
+    cls: { 10: ['Inviável'], 20: ['ok'], 30: ['ok'], 50: ['ok'], 100: ['ok'] },
+    img: 'img/04d2d3e391343e8b9957c026f041605d.webp', galeria: ['img/04d2d3e391343e8b9957c026f041605d.webp'],
+    historia: 'O treino acaba. A conversa continua.',
+    usos: ['Café depois da corrida'] },
+  garrafa: { nome: 'Endurance 1000', curto: 'Endurance 1000', classif: 'prot', desc: 'Garrafa térmica de inox 304, 1 litro, preta', v: 169.90, min: 10, cap: 25, estoqueForn: 1189, estoqueData: '02/12', lots: [10, 20, 30, 50, 100],
+    t: { 10: 99.98, 20: 87.95, 30: 84.77, 50: 78.00, 100: 72.48 },
+    cls: { 10: ['ok'], 20: ['ok'], 30: ['ok'], 50: ['ok'], 100: ['ok'] },
+    img: 'img/e47136c8e1c9b230f2c49c7fd2657133.webp', galeria: ['img/e47136c8e1c9b230f2c49c7fd2657133.webp'],
+    historia: 'Um litro para levar no longão.',
+    usos: ['Longão'] },
+  bone: { nome: 'Pace Cap', curto: 'Pace Cap', classif: 'ident', desc: 'Boné de poliéster preto, aba curva e tela respirável', v: 89.90, min: 10, cap: 292, estoqueForn: 1855, estoqueData: '02/12', lots: [10, 20, 30, 50, 100],
+    t: { 10: 46.32, 20: 33.46, 30: 29.56, 50: 25.09, 100: 21.75 },
+    cls: { 10: ['ok'], 20: ['ok'], 30: ['ok'], 50: ['ok'], 100: ['ok'] },
+    img: 'img/7bde26f143e2edc5b05eb08af7c680b3.webp', galeria: ['img/7bde26f143e2edc5b05eb08af7c680b3.webp'],
+    historia: 'O boné do encontro na pista.',
+    usos: ['Encontro na pista'] },
+  camiseta: { nome: 'Camiseta Ritmo', curto: 'Camiseta', classif: 'ident', desc: 'Algodão fio 30.1, preta, P, M e G', v: 99.90, min: 10, cap: 30, estoqueForn: 0, lots: [10, 20, 30, 50, 100],
+    t: { 10: 58.30, 20: 53.92, 30: 52.94, 50: 49.49, 100: 46.55 },
+    cls: { 10: ['ok'], 20: ['ok'], 30: ['ok'], 50: ['ok'], 100: ['ok'] },
+    img: 'img/60e41e562c714a6f957b7256c6729247.jpg', galeria: ['img/60e41e562c714a6f957b7256c6729247.jpg'],
+    historia: 'Para o café depois do longão. Veste a comunidade fora do treino, mas pede grade de tamanhos.',
+    usos: ['Café pós-treino', 'Dia a dia'] },
+  squeeze: { nome: 'Squeeze Ritmo 500 ml', curto: 'Squeeze', classif: 'comp', desc: 'Alumínio, 500 ml, com mosquetão', v: 69.90, min: 10, cap: 119, estoqueForn: 79510, lots: [10, 20, 30, 50, 100],
+    t: { 10: 41.90, 20: 31.32, 30: 28.14, 50: 24.27, 100: 21.37 },
+    cls: { 10: ['ok'], 20: ['ok'], 30: ['ok'], 50: ['ok'], 100: ['ok'] },
+    img: 'img/f221045a4368678e0111ac2c54fddfc0.jpg', galeria: ['img/f221045a4368678e0111ac2c54fddfc0.jpg', 'img/362bd1841d0c80b907ddd675f9ef0095.jpg', 'img/697e1e18bbeed435e7567f965951e4cc.jpg'],
+    historia: 'Preso na mochila pelo mosquetão, entra junto no pedido. Não é térmico: é a garrafa do dia a dia.',
+    usos: ['Academia', 'Mochila', '2º item do pedido'] },
+  sacochila: { nome: 'Sacochila Ritmo', curto: 'Sacochila', classif: 'comp', desc: 'Poliéster impermeável, 40 × 34 cm', v: 59.90, min: 15, cap: 292, estoqueForn: 412962, lots: [15, 20, 30, 50, 100],
+    t: { 15: 27.50, 20: 20.96, 30: 17.06, 50: 13.23, 100: 10.47 },
+    cls: { 15: ['ok'], 20: ['ok'], 30: ['ok'], 50: ['ok'], 100: ['ok'] },
+    img: 'img/ec4d1e2e11bdcf8f599348b722fd3737.jpg', galeria: ['img/ec4d1e2e11bdcf8f599348b722fd3737.jpg', 'img/d41c402315e08c61c53d748658cd0f97.jpg'],
+    historia: 'Leva a troca de roupa e o tênis da prova. Leve, barata de produzir e boa para completar o pedido.',
+    usos: ['Dia de prova', 'Academia', 'Kit de boas-vindas'] }
+};
+var DROP = [
+  { k: 'bone', nome: 'Pace Cap', copy: 'O boné do encontro na pista. Antes de sair para os primeiros quilômetros, o grupo já se reconhece de longe.', copyLoja: 'O boné do encontro na pista. Antes dos primeiros quilômetros, a turma já se reconhece de longe.', papel: 'Identidade',
+    sim: 'img/7bde26f143e2edc5b05eb08af7c680b3.webp',
+    fotos: [{ src: 'img/7bde26f143e2edc5b05eb08af7c680b3.webp', tipo: 'sim', legenda: 'A peça inteira com a assinatura RITMO 5K.' },
+      { src: 'img/ff50df36215a137f4e22e9ca8074d617.webp', tipo: 'det', legenda: 'A assinatura de perto.' },
+      { src: 'img/8cbd34d695c0aad1ea36917229ff3203.jpg', tipo: 'ref', legenda: 'A peça real, antes de receber a marca.' }],
+    ficha: [['Medidas', '16 × 28 × 7 cm · 41 g'], ['Material', 'Poliéster, com tela respirável na lateral e atrás'], ['Detalhes', 'Aba curva e fecho ajustável'], ['Cor', 'Preto']] },
+  { k: 'garrafa', nome: 'Endurance 1000', copy: 'Um litro para levar no longão. A garrafa vai na mochila e fica por perto quando a turma para para beber água.', copyLoja: 'Um litro para levar no longão. Vai na mochila e fica por perto quando a turma para para beber água.', papel: 'Protagonista',
+    sim: 'img/e47136c8e1c9b230f2c49c7fd2657133.webp',
+    fotos: [{ src: 'img/e47136c8e1c9b230f2c49c7fd2657133.webp', tipo: 'sim', legenda: 'A peça inteira com a assinatura RITMO 5K.' },
+      { src: 'img/8437624b30913e535d65f4253d554542.webp', tipo: 'det', legenda: 'A assinatura de perto.' },
+      { src: 'img/f31c50c0595bf012ad4042ef49cf2d11.jpg', tipo: 'ref', legenda: 'A peça real, antes de receber a marca.' }],
+    ficha: [['Medidas', '30,5 × 8,2 cm'], ['Material', 'Inox 304'], ['Detalhes', '1 litro; infusor de bebidas; base antiderrapante; alça de silicone na tampa'], ['Cor', 'Preto']] },
+  { k: 'copo', nome: 'Recovery Cup', copy: 'O treino acaba. A conversa continua. O Recovery Cup leva a RITMO 5K para o café depois da corrida.', copyLoja: 'O treino acaba. A conversa continua. Leve a RITMO 5K para o café depois da corrida.', papel: 'Protagonista',
+    sim: 'img/04d2d3e391343e8b9957c026f041605d.webp',
+    fotos: [{ src: 'img/04d2d3e391343e8b9957c026f041605d.webp', tipo: 'sim', legenda: 'A peça inteira com a assinatura RITMO 5K.' },
+      { src: 'img/2fd92f2d64a06c875ae03cb145409e8d.webp', tipo: 'det', legenda: 'A assinatura de perto.' },
+      { src: 'img/dd6a06d91d8c51b190f2baf83cf03c8f.jpg', tipo: 'ref', legenda: 'A peça real, antes de receber a marca.' }],
+    ficha: [['Medidas', 'ø 85 × 154 mm'], ['Material', 'Aço inox, parede dupla isolada a vácuo'], ['Detalhes', '540 ml; vem em caixa de papel kraft'], ['Cor', 'Preto']] }
+];
+var ORDEM = ['garrafa', 'bone', 'copo'];
+var COL03 = {
+  garrafa: { desc: 'Garrafa térmica preta de 1 litro, com alça na tampa.', ideal: 'Levar água para o longão e para a viagem no dia da prova.' },
+  bone: { desc: 'Boné preto de aba curva, com tela respirável e fecho ajustável.', ideal: 'Os treinos ao ar livre e a foto da turma antes da largada.' },
+  copo: { desc: 'Copo térmico preto com borda em inox.', ideal: 'O café depois do treino, quando a turma ainda fica para conversar.' }
+};
+var PLANOS = {
+  Start: { m: 99, franq: 1, resumo: 'Loja, despacho e relatório mensal simples', ent: 'Loja no ar, checkout, despacho e rastreio, relatório mensal de vendas e estoque. Atendimento ao fã, trocas e devoluções ficam com você. Conversa por mensagem.' },
+  Growth: { m: 199, franq: 4, resumo: 'Relatório com reposição e 1 reunião/mês', ent: 'Tudo do Start + pós-venda assistido pela CoLab (atendimento, trocas e devoluções, com escopo e limites na proposta), relatório com giro, 1ª reposição e contribuição por pedido, plano de reposição, 1 reunião de 30 min/mês, 4 sugestões de conteúdo/mês e 1 revisão de coleção por semestre.' },
+};
+var PLANO_CONSULTA = { nome: 'CoLab Scale', status: 'Sob consulta', texto: 'Para operação sob medida. Preço, franquia e entregas combinados caso a caso.' };
+var IMPL = 890, PROD_INCLUIDOS = 3, PROD_ADICIONAL = 120, IMPOSTO = 0.06, PAGTO = 0.045, PERDA = 0.02, TAXA_PED = 11.90, TAXA_ITEM = 1.90, ITENS_PED = 1.3, ARMAZ = 8;
+
+function disponivel(k, q) {
+  var p = PRODUTOS[k];
+  if (p.estoqueForn <= 0) return { ok: false, motivo: 'sem estoque hoje' };
+  if (q < p.min) return { ok: false, motivo: 'abaixo do mínimo' };
+  if (q > p.estoqueForn) return { ok: false, motivo: 'acima do estoque disponível em preto' };
+  if (p.cls[q][0] === 'Inviável') return { ok: false, motivo: 'o preço ao fã não cobre o preço da peça' };
+  return { ok: true, motivo: '' };
+}
+
+function calcular(st) {
+  var ativos = [];
+  ORDEM.forEach(function (k) { var x = st.sel[k]; if (x && x.on && disponivel(k, x.q).ok) ativos.push({ k: k, q: x.q, p: PRODUTOS[k] }); });
+  var pecas = 0, bruto = 0, compra = 0, caixas = 0;
+  ativos.forEach(function (a) { pecas += a.q; bruto += a.q * a.p.v; compra += a.q * a.p.t[a.q]; caixas += a.q / a.p.cap; });
+  var adicionais = Math.max(0, ativos.length - PROD_INCLUIDOS), implTotal = IMPL + adicionais * PROD_ADICIONAL;
+  var imp = bruto * IMPOSTO, pag = bruto * PAGTO, per = bruto * PERDA, receita = bruto - imp - pag - per;
+  var pedidos = pecas / ITENS_PED, itensExtra = pecas - pedidos;
+  var ful = pedidos * TAXA_PED + itensExtra * TAXA_ITEM;
+  var mc = receita - ful - compra;
+  var plano = PLANOS[st.plano], mensal = plano.m, ritmo = st.ritmo;
+  var porPeca = pecas ? (receita - ful) / pecas : 0;
+  var caixa = -(compra + implTotal), estoque = pecas, idade = 0, payback = null, meses = [], reps = [], mesesCiclo = 0, armazCiclo = 0, reposicao1 = null;
+  for (var m = 1; m <= 36 && pecas; m++) {
+    idade++;
+    var vend = Math.min(ritmo, estoque);
+    estoque -= vend;
+    var cx = Math.ceil(caixas * (estoque / pecas) - 1e-9);
+    var arm = idade > 2 ? Math.max(0, cx - plano.franq) * ARMAZ : 0;
+    caixa += vend * porPeca - mensal - arm;
+    if (reposicao1 === null) { mesesCiclo = m; armazCiclo += arm; }
+    var repos = false;
+    if (estoque <= 0 && m < 36) { if (reposicao1 === null) reposicao1 = m; caixa -= compra; estoque = pecas; idade = 0; repos = true; }
+    if (m <= 18) { meses.push(caixa); reps.push(repos); }
+    if (payback === null && caixa >= 0) payback = m;
+  }
+  var resultado1 = mc - implTotal - mensal * mesesCiclo - armazCiclo;
+  var pixPct = compra >= 10000 ? 0.10 : 0.05;
+  var parc = compra >= 20000 ? 12 : compra >= 10000 ? 10 : compra >= 5000 ? 6 : 3;
+  var fator = pecas ? ritmo / pecas : 0;
+  return { ativos: ativos, pecas: pecas, bruto: bruto, imp: imp, pag: pag, per: per, receita: receita, pedidos: pedidos, itensExtra: itensExtra, ful: ful,
+    compra: compra, mc: mc, mensal: mensal, plano: plano, mesesCiclo: mesesCiclo, armazCiclo: armazCiclo, resultado1: resultado1,
+    payback: payback, reposicao1: reposicao1, meses: meses, reps: reps, caixas: caixas, adicionais: adicionais, implTotal: implTotal,
+    investimento: compra + implTotal, pixPct: pixPct, pixValor: compra * (1 - pixPct), pixDesconto: compra * pixPct, parc: parc, parcValor: compra / parc,
+    repeticao: mc - mensal * mesesCiclo,
+    mes: { bruto: bruto * fator, deducoes: (imp + pag + per) * fator, ful: ful * fator, pedidos: pedidos * fator, resultado: (receita - ful) * fator - mensal } };
+}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      ap: 'entrada', step: 0,
+      sel: { copo: { on: true, q: 50 }, garrafa: { on: true, q: 20 }, bone: { on: true, q: 30 }, camiseta: { on: false, q: 30 }, squeeze: { on: false, q: 30 }, sacochila: { on: false, q: 15 } },
+      ritmo: 25, plano: 'Start', ops: 'jornada', comparar: false, detalhes08: false,
+      loja: null, prod: 'copo', foto: 0, sacola: {}, frete: null, freteCalc: false, formaPag: 'pix', detalhe: '', fichaAberta: false, lotesDe: 7, compraDemo: false, lojaDe: 'colecao'
+    };
+  }
+  renderVals() {
+    const st0 = this.state;
+    const planoForaDaConta = !PLANOS[st0.plano];
+    const st = planoForaDaConta ? Object.assign({}, st0, { plano: 'Start' }) : st0;
+    const set = (patch) => this.setState(patch);
+    const brl = (n) => { const s = Math.abs(n).toFixed(2).split('.'); return (n < 0 && Math.abs(n) >= 0.005 ? '−' : '') + 'R$ ' + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + s[1]; };
+    const brl0 = (n) => (n < 0 && Math.round(Math.abs(n)) > 0 ? '−' : '') + 'R$ ' + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const num = (n, d) => n.toFixed(d).replace('.', ',');
+    const c = calcular(st);
+    const step = st.step, ap = st.ap || null, dark = step === 0 && !ap;
+    const setSel = (k, patch) => { const s = JSON.parse(JSON.stringify(st.sel)); Object.assign(s[k], patch); set({ sel: s }); };
+    const labels = ['', '3 · DEMONSTRAÇÃO · A COMUNIDADE', '3 · DEMONSTRAÇÃO · A IDENTIDADE', '3 · DEMONSTRAÇÃO · A COLEÇÃO', '4 · SIMULAÇÃO · OS LOTES', '3 · DEMONSTRAÇÃO · A LOJA', (st.ops === 'painel' ? '3 · DEMONSTRAÇÃO · 2 DE 2 · PAINEL DO CREATOR' : '3 · DEMONSTRAÇÃO · JORNADA DO PEDIDO'), '4 · QUANTO PODE GANHAR', '5 · SUA PROPOSTA', '6 · PRÓXIMO PASSO'];
+    const ETAPA = [3, 3, 3, 3, 4, 3, 3, 4, 5, 6][step];
+    const NEXT = { 0: 3, 1: 2, 2: 3, 5: 7, 6: 7, 7: 8, 8: 9, 9: 8 }, BACK = { 1: 0, 2: 1, 3: 0, 5: 3, 8: 7 };
+    const cta = ['Ver a coleção', 'Ver a identidade', 'Ver a coleção', 'Ver a loja do fã', 'Usar estes lotes na simulação', 'Ver quanto pode ganhar', 'Ver quanto posso ganhar', 'Ver quanto custa começar', 'Receber minha proposta', 'Rever a proposta'];
+    const fmt = (k) => { const p = PRODUTOS[k]; return Object.assign({}, p, { k: k, varejoTxt: brl(p.v), classifTxt: CLASSIF[p.classif] }); };
+    const ativosK = c.ativos.map((a) => a.k);
+    const qDe = (k) => (st.sel[k] ? st.sel[k].q : 0);
+    const dropKs = DROP.map((d) => d.k), dropDe = (k) => DROP[dropKs.indexOf(k)];
+    const prodK = dropKs.indexOf(st.prod) >= 0 ? st.prod : dropKs[0];
+    const fichaRows = (d) => d.ficha.map((f) => ({ l: f[0], v: f[1] }));
+    const dProd = dropDe(prodK);
+    const prodAtual = Object.assign(fmt(prodK), { nome: dProd.nome, copy: dProd.copyLoja, ficha: fichaRows(dProd).concat([{ l: 'Marca', v: 'RITMO 5K, em uma cor' }]) });
+    const fotos = dProd.fotos, foto = Math.min(st.foto, fotos.length - 1);
+    const TAG = { sim: 'simulação digital', det: 'detalhe · simulação', ref: 'peça real' };
+    const BG = { sim: '#ffffff', det: '#0B1220', ref: '#ffffff' };
+    const sacola = {}; Object.keys(st.sacola).forEach((k) => { if (dropKs.indexOf(k) >= 0 && st.sacola[k] > 0) sacola[k] = st.sacola[k]; });
+    const setQtd = (k, n) => { const s = Object.assign({}, sacola); if (n <= 0) delete s[k]; else s[k] = Math.min(n, qDe(k)); set({ sacola: s }); };
+    const sacolaKs = Object.keys(sacola), sacolaQtd = sacolaKs.reduce((a, k) => a + sacola[k], 0);
+    const subtotal = sacolaKs.reduce((a, k) => a + sacola[k] * PRODUTOS[k].v, 0);
+    const FRETES = [{ id: 'pac', nome: 'PAC', prazo: '6 a 9 dias úteis', valor: 24.90 }, { id: 'sedex', nome: 'SEDEX', prazo: '2 a 4 dias úteis', valor: 39.90 }];
+    const freteSel = FRETES.find((f) => f.id === st.frete) || null;
+    const total = subtotal + (freteSel ? freteSel.valor : 0);
+    const maxAbs = Math.max.apply(null, c.meses.map((v) => Math.abs(v)).concat([1]));
+    const barras = c.meses.map((v, i) => ({ pos: v > 0 ? Math.round(50 * v / maxAbs) + 'px' : '0px', neg: v < 0 ? Math.round(50 * -v / maxAbs) + 'px' : '0px', negCor: c.reps[i] ? '#A9B3C2' : '#5B6B82' }));
+    const linha = (l, v, estilo) => ({ l: l, v: v, estilo: estilo || '' });
+    const forte = 'font-weight:700;border-top:1px solid #ECE8E0;padding-top:7px';
+    const ped = Math.round(c.pedidos), ext = c.pecas - ped;
+    const dre = [
+      linha('Faturamento bruto (' + c.pecas + ' peças × preço sugerido ao fã)', brl0(c.bruto), 'font-weight:700'),
+      linha('(−) Impostos 6%', brl0(-c.imp)),
+      linha('(−) Meio de pagamento 4,5%', brl0(-c.pag)),
+      linha('(−) Perdas e trocas 2%', brl0(-c.per)),
+      linha('= Receita após deduções', brl0(c.receita), forte),
+      linha('(−) Despacho: ~' + ped + ' pedidos × R$ 11,90 + ~' + ext + ' peças adicionais × R$ 1,90', brl0(-c.ful)),
+      linha('Frete: pago pelo fã no checkout, fora da sua conta', 'R$ 0', 'color:#3B3D42'),
+      linha('(−) Compra do 1º lote à Flic (preço por lote, com personalização)', brl0(-c.compra)),
+      linha('= Margem de contribuição do lote', brl0(c.mc), forte),
+      linha('(−) Projeto de lançamento' + (c.adicionais ? ' (com ' + c.adicionais + (c.adicionais === 1 ? ' produto adicional)' : ' produtos adicionais)') : ''), brl0(-c.implTotal)),
+      linha('(−) Mensalidade ' + st.plano + ' × ' + c.mesesCiclo + (c.mesesCiclo === 1 ? ' mês' : ' meses') + ' de venda', brl0(-c.mensal * c.mesesCiclo)),
+      linha('(−) Armazenagem acima da franquia', brl0(-c.armazCiclo)),
+      linha('= Resultado do 1º ciclo', brl0(c.resultado1), forte + ';font-size:14px'),
+      linha('Cada reposição igual depois', brl0(c.repeticao), 'color:#3B3D42')
+    ];
+    const premissas = [
+      'Preço da Flic por peça, conforme o tamanho de cada lote, já com a personalização e produção em 15 dias úteis. Mínimo de 10 peças por produto, na cor preta.',
+      'Preço sugerido ao fã (Endurance 1000 R$ 169,90, Pace Cap R$ 89,90, Recovery Cup R$ 99,90): sugestão; quem define o preço final é você.',
+      'Deduções estimadas sobre a venda: imposto 6%, meio de pagamento 4,5%, perdas e trocas 2%.',
+      'Pedido médio de 1,3 item. Despacho: R$ 11,90 por pedido de 1 peça + R$ 1,90 por peça adicional no mesmo pedido (≈ R$ 9,59 por peça), valor de referência. Contribuição por pedido = contribuição do lote ÷ pedidos estimados.',
+      'Mês 1 = primeiro mês com a loja no ar. Antes disso (mês 0) saem o 1º lote e o projeto.',
+      'Venda constante de ' + st.ritmo + ' peças por mês, estimada por você.',
+      'Reposição: quando o estoque acaba, o mesmo lote é comprado e pago à vista naquele mês. Na prática ele é pedido ~15 dias antes (prazo de produção), o que antecipa esse pagamento.',
+      'Lote pago com preço cheio. No Pix o lote sai ' + Math.round(c.pixPct * 100) + '% mais barato (' + brl0(c.pixDesconto) + ' a menos); no cartão o pagamento é dividido, o que alivia o caixa dos primeiros meses.',
+      'Armazenagem: cada lote tem 60 dias de carência; depois, o que passar da franquia do plano (' + c.plano.franq + (c.plano.franq === 1 ? ' caixa média' : ' caixas médias') + ') paga R$ 8 por caixa média/mês. Coleção estimada em ~' + num(c.caixas, 1) + ' caixas médias.',
+      'Não entram: frete (pago pelo fã no checkout, em linha própria), tráfego pago e serviços extraordinários.',
+      'Caixas médias por peça: estimativa pelo peso e volume (Endurance 1000: 25; Recovery Cup: 51; Pace Cap: 292).',
+      'Resultado estimado após custos do 1º ciclo (' + c.mesesCiclo + (c.mesesCiclo === 1 ? ' mês' : ' meses') + '): já descontados impostos, meio de pagamento, perdas, despacho, compra das peças à Flic, projeto de lançamento, mensalidade do plano ' + st.plano + ' (escolha na etapa seguinte) e armazenagem.',
+      'Faturamento do 1º lote: ' + c.pecas + ' peças vendidas ao preço sugerido ao fã, a ' + st.ritmo + ' por mês.',
+      'Contribuição é o que sobra de cada venda depois de impostos, pagamento, perdas, despacho e preço da peça pago à Flic' + (c.pedidos ? ' (' + brl0(c.mc / c.pedidos) + ' por pedido de 1,3 item)' : '') + '.',
+      'Projeto de lançamento (implantação, uma vez): ' + brl0(IMPL) + ' para até 3 produtos; ' + brl0(PROD_ADICIONAL) + ' por produto adicional. Planos: Start ' + brl0(PLANOS.Start.m) + '/mês e Growth ' + brl0(PLANOS.Growth.m) + '/mês. CoLab Scale é sob consulta e não entra no cálculo.',
+      'Valores de referência: a sua proposta traz os valores do dia.'
+    ];
+    const jornadaBase = [
+      ['Você lança', 'Você', 'Apresente sua coleção à comunidade e divulgue o link da sua loja.'],
+      ['Seu fã compra', 'Fã', 'Ele escolhe um produto com a sua marca e faz o pedido na sua loja.'],
+      ['A Flic separa', 'Flic', 'A equipe retira a peça do estoque reservado à sua coleção.'],
+      ['A Flic embala', 'Flic', 'A equipe confere a peça e prepara o pedido.'],
+      ['A Flic envia', 'Flic', 'A equipe cuida da etiqueta, da nota e do despacho.'],
+      ['Você acompanha', 'Você e Flic', 'Veja vendas, pedidos e estoque no seu painel. Atendimento e trocas seguem o plano: no Start, com você; no Growth, pós-venda assistido pela CoLab.']
+    ];
+    const fracRest = c.pecas ? Math.max(0, 1 - (2 * st.ritmo) / c.pecas) : 0;
+    const painelEstoque = c.ativos.map((a) => { const rest = Math.max(0, Math.round(a.q * fracRest)); const pct = a.q ? rest / a.q : 0; return { n: rest, nome: a.p.curto, pct: Math.round(pct * 100) + '%', txt: rest + ' un.', cor: pct < 0.35 ? '#B86E00' : '#17181A' }; });
+    const mesesRest = st.ritmo ? (c.pecas * fracRest) / st.ritmo : 0;
+    const naoEsc = ORDEM.filter((k) => ativosK.indexOf(k) < 0 && PRODUTOS[k].estoqueForn > 0);
+    const lojaTela = st.loja;
+    const kpiEsc = { bg: '#ffffff', fg: '#17181A', fgMuted: '#5C5F66' }, kpiDark = { bg: '#0F1A2B', fg: '#C8F031', fgMuted: '#C9CED6' };
+    const parcTxt = c.parc + '× de ' + brl0(c.parcValor);
+    return {
+      pageBg: ap === 'entrada' ? '#17181A' : dark ? '#0F1A2B' : '#F7F4EE', headFg: dark ? '#ffffff' : '#17181A', headMuted: dark ? '#C9CED6' : '#5C5F66',
+      backBorder: dark ? '#3a4a63' : '#cfc9bd', footLine: dark ? '#22324A' : '#E6E1D7',
+      mainStyle: 'flex:1;overflow-y:auto;min-height:0', lojaScroll: 'overflow-y:auto',
+      salaVisivel: !lojaTela && !ap, lojaAberta: !!lojaTela, apVisivel: !lojaTela && !!ap, apEntrada: ap === 'entrada', apComo: ap === 'como',
+      apNext: () => set(ap === 'entrada' ? { ap: 'como' } : { ap: null, step: 0 }), apBack: () => set({ ap: 'entrada' }),
+      apLoja: () => set({ ap: null, step: 5, loja: 'home', lojaDe: 'a2' }),
+      apFg: ap === 'entrada' ? '#ffffff' : '#17181A', apMuted: ap === 'entrada' ? '#C9CED6' : '#5C5F66',
+      apFootBg: ap === 'entrada' ? '#17181A' : '#F7F4EE', apLine: ap === 'entrada' ? '#2C2E33' : '#E6E1D7',
+      apCtaTxt: ap === 'como' ? 'Explorar a RITMO 5K' : 'Ver como funciona',
+      apEtapa: ap === 'como' ? '2 de 6 · como funciona' : '1 de 6 · a oferta',
+      apProgress: [1, 2, 3, 4, 5, 6].map((i) => ({ bg: i <= (ap === 'como' ? 2 : 1) ? (ap === 'entrada' ? '#FFD100' : '#17181A') : (ap === 'entrada' ? '#3A3C42' : '#DDD8CD') })), apCtaBg: '#FFD100', apCtaFg: '#17181A',
+      showProgress: step >= 1, stepLabel: labels[step],
+      progress: [1, 2, 3, 4, 5, 6].map((i) => ({ bg: i <= ETAPA ? '#17181A' : '#DDD8CD' })),
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5, s6: step === 6, s7: step === 7, s8: step === 8, s9: step === 9,
+      showBack: step < 9 && step !== 4, back: () => set(step === 0 ? { ap: 'como' } : step === 6 ? { step: 5, loja: 'home' } : step === 7 ? { step: 6, ops: 'painel' } : { step: BACK[step] }),
+      next: () => set(step === 3 ? { step: 5, loja: 'home', lojaDe: 'colecao' } : step === 4 ? { step: st.lotesDe || 7 } : { step: NEXT[step] }), ctaTxt: cta[step],
+      ctaBg: dark ? '#C8F031' : step === 8 ? '#FFD100' : '#17181A', ctaFg: dark || step === 8 ? '#17181A' : '#ffffff',
+      colecaoIntro: 'Três peças pretas, uma linguagem: o Endurance 1000 puxa a venda, o Pace Cap veste a comunidade e o Recovery Cup leva a marca para o dia a dia.',
+      colecao: c.ativos.map((a) => Object.assign(fmt(a.k), { q: a.q })),
+      dropCards: ['garrafa', 'bone', 'copo'].map((k) => {
+        const d = dropDe(k), aberto = st.detalhe === k;
+        return { k: k, nome: d.nome, uso: d.copy, desc: COL03[k].desc, ideal: COL03[k].ideal, sim: d.sim, simAlt: d.nome + ' preto com a marca RITMO 5K, simulação digital', precoTxt: brl(PRODUTOS[k].v),
+          ref: d.fotos[2].src, refAlt: d.nome + ', foto da peça real, sem a marca', aberto: aberto,
+          detId: 'det-' + k, detLabel: 'Detalhes do ' + d.nome, detTxt: aberto ? 'Fechar detalhes' : 'Ver detalhes',
+          toggle: () => set({ detalhe: aberto ? '' : k }),
+          ficha: fichaRows(d).concat([{ l: 'Assinatura', v: 'RITMO 5K em uma cor, com acabamento conferido na amostra.' }]) };
+      }),
+      drop: DROP.map((d) => Object.assign({}, PRODUTOS[d.k], d, { varejoTxt: 'venda ' + brl(PRODUTOS[d.k].v), ref: d.fotos[2].src, refAlt: d.nome + ', foto da peça real', ficha: fichaRows(d) })),
+      escolha: ORDEM.map((k) => {
+        const p = PRODUTOS[k], x = st.sel[k], on = x.on;
+        return {
+          nome: p.nome, img: p.img, imgOpacity: on ? '1' : '0.55', varejoTxt: brl(p.v),
+          on: on, borda: on ? '2px solid #17181A' : '1px solid #E6E1D7',
+          toggleTxt: on ? 'Na coleção' : 'Incluir', toggleBg: on ? '#17181A' : '#ECE8E0', toggleFg: on ? '#ffffff' : '#17181A',
+          toggle: () => { if (!on && !disponivel(k, x.q).ok) { const ok = p.lots.find((n) => disponivel(k, n).ok); setSel(k, { on: true, q: ok || x.q }); } else setSel(k, { on: !on }); },
+          lotesLabel: 'Lote do ' + p.nome,
+          lots: p.lots.map((n) => { const d = disponivel(k, n), sel = n === x.q; return { label: String(n), on: sel, off: !d.ok, motivo: d.motivo, aria: n + ' peças' + (d.ok ? '' : ', indisponível: ' + d.motivo), risco: d.ok ? 'none' : 'line-through', fg: d.ok ? '#17181A' : '#8C8F96', border: sel ? '2px solid #17181A' : '1px solid #DDD8CD', bg: sel ? '#FFF6CC' : d.ok ? '#ffffff' : '#F3F1EC', pick: () => { if (d.ok) setSel(k, { q: n }); } }; }),
+          precoTxt: brl(p.t[x.q]), loteTxt: brl0(p.t[x.q] * x.q),
+          nota: 'Mínimo ' + p.min + ' peças · produção em 15 dias úteis · ' + p.estoqueForn.toLocaleString('pt-BR') + ' disponíveis em preto (posição de ' + p.estoqueData + ').'
+        };
+      }),
+      ritmoTxt: String(st.ritmo),
+      resultadoTxt: c.pecas ? 'Resultado após custos fixos no 1º ciclo (' + c.mesesCiclo + (c.mesesCiclo === 1 ? ' mês' : ' meses') + '): ' + brl0(c.resultado1) + '. ' + (c.payback ? 'Recuperação estimada do investimento em ' + (c.payback === 1 ? '1 mês' : c.payback + ' meses') + ', não garantida.' : 'O investimento não se recupera em 36 meses neste cenário.') + ' Simulação com ' + st.ritmo + ' peças por mês; não é previsão.' : 'Nenhuma peça na simulação: ajuste os lotes.',
+      itensProposta: c.ativos.map((a) => ({ nome: a.p.nome, q: String(a.q), valor: brl0(a.q * a.p.t[a.q]) })),
+      resumoColecao: c.ativos.length + (c.ativos.length === 1 ? ' produto · ' : ' produtos · ') + c.pecas + ' peças no 1º lote',
+      implLinha: c.adicionais ? 'Projeto de lançamento (3 produtos + ' + c.adicionais + (c.adicionais > 1 ? ' adicionais' : ' adicional') + ')' : 'Projeto de lançamento (até 3 produtos)',
+      implTotalTxt: brl0(c.implTotal),
+      pecasTxt: String(c.pecas), compraTxt: brl0(c.compra), invTxt: brl0(c.investimento), mensalTxt: brl0(c.mensal),
+      abrirLoja: () => set({ loja: 'home' }), fecharLoja: () => set({ loja: null }),
+      verOperacao: () => set({ loja: null, step: 6, ops: 'jornada' }), sairLoja: () => set({ loja: null, step: 5 }), lojaParaGanhos: () => set({ loja: null, step: 7 }),
+      verPainel: () => set({ loja: null, step: 6, ops: 'painel' }), lojaVoltar: () => set(st.lojaDe === 'a2' ? { loja: null, ap: 'como' } : { loja: null, step: 3 }),
+      explorarCompra: () => set({ compraDemo: true }), semPrecos: !st.compraDemo, comPrecos: !!st.compraDemo,
+      goComunidade: () => set({ step: 1 }), ajustarLotes7: () => set({ step: 4, lotesDe: 7 }), ajustarLotes8: () => set({ step: 4, lotesDe: 8 }), verMemoria: () => { set({ detalhes08: true }); setTimeout(() => { const d = document.getElementById('memoria-calculo'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 60); },
+      comparar: !!st.comparar, detalhes08: !!st.detalhes08, toggleComparar: () => set({ comparar: !st.comparar }), compararTxt: st.comparar ? 'Fechar comparação' : 'Comparar planos',
+      toggleDetalhes08: () => set({ detalhes08: !st.detalhes08 }), detalhes08Txt: st.detalhes08 ? 'Ocultar taxas e detalhes' : 'Ver taxas e detalhes', verGanhos: () => set({ step: 7 }),
+      planoResumo: PLANOS[st.plano].resumo + '.', loteResumo: c.ativos.length ? c.ativos.length + (c.ativos.length === 1 ? ' produto' : ' produtos') + ' · ' + c.pecas + ' peças' : 'Nenhuma peça no lote',
+      ganhoFatTxt: brl0(c.bruto), ganhoFatSub: 'Valor das vendas do 1º lote, antes dos custos.',
+      ganhoResLabel: 'Resultado estimado após custos', ganhoResTxt: brl0(c.resultado1),
+      ganhoPrazo: c.pecas ? 'No 1º ciclo: ' + c.pecas + ' peças vendidas em ' + c.mesesCiclo + (c.mesesCiclo === 1 ? ' mês' : ' meses') + ', a ' + st.ritmo + ' por mês.' : 'Nenhuma peça na simulação: ajuste os lotes.',
+      ganhoSemanaOn: st.ritmo === 50, ganhoSemana: 'Com 50 peças por mês, são cerca de 11 a 12 por semana, num mês médio. É um cenário para você avaliar com a sua comunidade, não uma meta garantida.',
+      ganhoResSub: 'A loja do fã vende, a Flic cuida dos pedidos e você acompanha tudo no painel. É assim que a coleção pode virar uma renda adicional para você.', voltarInicio: () => set({ ap: 'entrada', step: 0, loja: null }),
+      opsTabs: [['painel', 'Painel do creator'], ['jornada', 'Jornada do pedido']].map((t) => ({ label: t[1], on: st.ops === t[0], bg: st.ops === t[0] ? '#17181A' : '#ECE8E0', fg: st.ops === t[0] ? '#ffffff' : '#17181A', pick: () => set({ ops: t[0] }) })),
+      opsJornada: st.ops === 'jornada', opsPainel: st.ops === 'painel',
+      jornada: jornadaBase.map((j, i) => ({ n: String(i + 1), t: j[0], quem: j[1], d: j[2], quemBg: j[1] === 'Flic' ? '#17181A' : j[1] === 'Fã' ? '#ECE8E0' : '#FFD100', quemFg: j[1] === 'Flic' ? '#ffffff' : '#17181A', bg: i === 0 || i === 5 ? '#FFD100' : '#17181A', fg: i === 0 || i === 5 ? '#17181A' : '#ffffff', linha: i === 5 ? 'transparent' : '#DDD8CD' })),
+      painelEstoque: painelEstoque,
+      painel: {
+        pecas: st.ritmo + ' peças', pedidos: String(Math.round(c.mes.pedidos)), estoqueTotal: String(painelEstoque.reduce((a2, x) => a2 + x.n, 0)), bruto: brl0(c.mes.bruto), deducoes: brl0(-c.mes.deducoes), ful: brl0(-c.mes.ful), mensal: brl0(-c.mensal), saldo: brl0(c.mes.resultado),
+        reposicao: c.pecas ? 'no ritmo de ' + st.ritmo + '/mês, o estoque dura mais ~' + num(mesesRest, 1).replace(',0', '') + (mesesRest < 1.05 ? ' mês' : ' meses') + '. Pedir a reposição ~15 dias antes mantém a loja sem falta.' : '—',
+        expansao: naoEsc.length ? PRODUTOS[naoEsc[0]].curto + ' como drop, em lista de espera, antes de produzir.' : 'coleção completa; próximo passo é um drop sazonal.'
+      },
+      planoNome: st.plano,
+      ritmos: [10, 25, 50].map((r) => ({ label: r + '/mês', on: r === st.ritmo, border: r === st.ritmo ? '2px solid #17181A' : '1px solid #DDD8CD', bg: r === st.ritmo ? '#FFF6CC' : '#ffffff', pick: () => set({ ritmo: r }) })),
+      planosChips: ['Start', 'Growth'].map((p) => ({ label: p + ' · ' + brl0(PLANOS[p].m), on: p === st.plano, border: p === st.plano ? '2px solid #17181A' : '1px solid #DDD8CD', bg: p === st.plano ? '#FFF6CC' : '#ffffff', pick: () => set({ plano: p }) })),
+      kpis: [
+        Object.assign({ l: 'Contribuição estimada por peça', v: c.pecas ? brl0(c.mc / c.pecas) : '—' }, kpiEsc),
+        Object.assign({ l: c.payback ? 'Recuperação estimada do investimento inicial (não garantida)' : 'Recuperação do investimento inicial', v: c.payback ? (c.payback === 1 ? '1 mês' : c.payback + ' meses') : 'não ocorre em 36 meses' }, kpiEsc)
+      ],
+      numerosResumo: c.ativos.length ? c.ativos.map((a) => a.p.nome + ' ' + a.q).join(' · ') + ' peças, a ' + st.ritmo + ' por mês, no plano ' + st.plano + '.' : 'Nenhuma peça na simulação: ajuste os lotes.',
+      dre: dre, premissas: premissas, barras: barras,
+      reposLegenda: c.reposicao1 ? 'barra clara = mês de reposição (1ª no mês ' + c.reposicao1 + ')' : 'sem reposição no período',
+      avisoScale: planoForaDaConta, planoConsulta: PLANO_CONSULTA,
+      planos: ['Start', 'Growth'].map((p) => ({ nome: p + (p === st.plano ? ' · selecionado' : ''), precoTxt: brl0(PLANOS[p].m), texto: PLANOS[p].ent + ' Armazenagem incluída: ' + PLANOS[p].franq + (PLANOS[p].franq === 1 ? ' caixa média.' : ' caixas médias.'), on: p === st.plano, border: p === st.plano ? '2px solid #17181A' : '1px solid #E2DDD3', pick: () => set({ plano: p }) })),
+      faq: [
+        { p: 'O que vem nesta página e o que vem na minha proposta?', r: 'Aqui estão os planos (Start ' + brl0(PLANOS.Start.m) + '/mês e Growth ' + brl0(PLANOS.Growth.m) + '/mês), o projeto de lançamento (' + brl0(IMPL) + ', uma vez, até 3 produtos) e uma simulação com valores de referência. Na sua proposta individual vêm os produtos, o lote, o escopo completo do plano, os prazos e as condições de pagamento. Nada nesta página é contrato.' },
+        { p: 'A coleção leva a minha marca?', r: 'Sim. Logo, cores e arte são da sua marca. O projeto ajusta e vetoriza o logo que você já tem; criar um logo do zero não está incluído. A RITMO 5K é um projeto autoral da CoLab, usado aqui só como demonstração.' },
+        { p: 'O que o projeto de lançamento inclui?', r: 'Briefing de até 60 min, coleção de até 3 produtos (1 cor e 1 arte por produto), mockups, loja com o tema da sua marca e o kit de criativos de lançamento: calendário de 4 semanas, 3 roteiros de vídeo, 5 stories, legendas e lista de espera. Produto além de 3: R$ 120 a R$ 300 cada, conforme a complexidade. Não inclui sessão profissional de foto ou vídeo, embalagem exclusiva nem tráfego pago.' },
+        { p: 'Quanto tempo até a loja ir ao ar?', r: 'Até 15 dias úteis para montar a loja a partir do modelo, com marca e dados completos, e 15 dias úteis de produção depois da aprovação da aplicação e do lote. As duas frentes correm em paralelo; a loja vai ao ar com checkout e estoque prontos. Os prazos finais entram na proposta.' },
+        { p: 'Qual plano escolher?', r: 'Start (' + brl0(PLANOS.Start.m) + '/mês): loja, checkout, despacho, rastreio e relatório mensal; atendimento, trocas e devoluções ficam com você. Growth (' + brl0(PLANOS.Growth.m) + '/mês): tudo do Start, pós-venda assistido pela CoLab (com escopo e limites na proposta), relatório com giro, plano de reposição e 1 reunião por mês. CoLab Scale: sob consulta, para operação sob medida. A mensalidade conta a partir da loja no ar.' },
+        { p: 'Como funciona o primeiro lote?', r: 'Você compra as peças da Flic pelo preço da tabela de cada lote, já com a personalização. Mínimo de 10 peças por produto. Na configuração atual (' + c.pecas + ' peças) o lote sai por ' + brl0(c.compra) + '; com o projeto de lançamento, ' + brl0(c.investimento) + ' para começar. Pix com desconto ou cartão parcelado, nas condições da proposta.' },
+        { p: 'Posso incluir produtos ou repor o estoque depois?', r: 'Reposição é um novo lote de uma peça que já está na loja, pelo preço da tabela do lote, sem novo projeto; a produção leva cerca de 15 dias úteis. Produto novo depois do lançamento é orçado em proposta própria.' },
+        { p: 'O que eu vejo no painel?', r: 'Vendas, pedidos com status e rastreio, estoque por peça e o financeiro do mês. Nesta página ele aparece com números de exemplo; o seu painel mostra os números reais da sua loja.' },
+        { p: 'Quem atende o fã, troca e devolve?', r: 'Depende do plano. No Start, atendimento, trocas e devoluções ficam com você. No Growth, a CoLab assume o pós-venda com escopo e limites descritos na proposta. Em todos os planos a Flic cuida de produção, estoque, separação, embalagem e despacho.' },
+        { p: 'Quem paga o frete?', r: 'O fã, no checkout, em linha própria. O frete não entra na sua conta. O despacho (separação, embalagem padrão em plástico com proteção em bolha, etiqueta e nota) custa R$ 11,90 por pedido de 1 peça + R$ 1,90 por peça adicional (valor de referência).' },
+        { p: 'Quanto eu posso ganhar?', r: 'A página mostra uma simulação, não uma promessa. Com a configuração atual (' + c.pecas + ' peças, ' + st.ritmo + ' por mês, plano ' + st.plano + '), o resultado estimado do 1º ciclo é ' + brl0(c.resultado1) + ', já descontados custos, projeto e mensalidade. O resultado real depende do preço final ao fã e do ritmo de venda.' },
+        { p: 'Como funciona o aceite?', r: 'Depois da conversa você recebe uma proposta individual, com versão e data. O aceite fica registrado; o pagamento é uma etapa separada, depois do aceite. Esta página não registra aceite nem cobra nada.' },
+        { p: 'Como são os pagamentos?', r: 'O lote e o projeto de lançamento são pagos à Flic, nas condições da proposta. A mensalidade é cobrada a partir da loja no ar. A venda ao fã passa pelo checkout com Mercado Pago; como o valor das vendas chega até você, quem emite a nota e os prazos de repasse vão detalhados na sua proposta, antes de qualquer cobrança.' }
+      ],
+      detalhesProposta: [
+        { titulo: 'O que o projeto de lançamento entrega', itens: [
+          'Briefing e Product Fit: conversa de até 60 min e leitura do perfil.',
+          'Coleção de até 3 produtos, 1 cor e 1 arte por produto; cada produto além de 3 soma R$ 120 a R$ 300, conforme a complexidade (nesta simulação, R$ 120).',
+          'Ajuste e vetorização do logo que você já tem; mockups (até 2 por produto, 1 rodada de ajustes).',
+          'Loja com o tema da marca: logo, 2 cores, banner e "sobre"; cadastro de produtos, preços, textos e fotos.',
+          'Lançamento: calendário de 4 semanas, 3 roteiros de vídeo, 5 stories, legendas e lista de espera.',
+          'Prazos: até 15 dias úteis para montar a loja a partir do modelo, com marca e dados completos; 15 dias úteis de produção depois da aprovação da aplicação e do lote. As duas frentes correm em paralelo; o lançamento depende de loja, checkout e estoque prontos.',
+          'Não inclui: logo do zero, sessão profissional de foto ou vídeo, embalagem exclusiva, tráfego pago.'] },
+        { titulo: 'Operação e armazenagem', itens: [
+          'Despacho: separação, embalagem padrão (plástico com proteção em bolha), etiqueta, nota e postagem. R$ 11,90 por pedido de 1 peça + R$ 1,90 por peça adicional (ex.: 2 peças = R$ 13,80), valor de referência.',
+          'Frete: pago pelo fã no checkout, em linha própria; não entra na sua conta.',
+          'Armazenagem: 60 dias de carência por lote; depois, a franquia do plano (Start 1, Growth 4 caixas médias; Scale sob consulta). Excedente R$ 8 por caixa média/mês; R$ 16 se a caixa ficar 120 dias sem movimentação.',
+          'Esta coleção ocupa ~' + num(c.caixas, 1) + ' caixas médias (estimativa pelo volume das peças).',
+          'Reposição: novo lote de uma peça que já está na loja, pelo preço da tabela do lote, sem novo projeto. Produto novo depois do lançamento: orçado na sua proposta.'] },
+        { titulo: 'Condições de pagamento do lote', itens: [
+          'Pix: ' + Math.round(c.pixPct * 100) + '% de desconto sobre o lote (' + brl0(c.pixValor) + '). 5% até R$ 9.999; 10% a partir de R$ 10 mil.',
+          'Cartão: até ' + parcTxt + ' (3× até R$ 4.999; 6× a partir de R$ 5 mil; 10× a partir de R$ 10 mil; 12× a partir de R$ 20 mil).',
+          'O desconto e o parcelamento valem para os produtos. As condições finais, inclusive do projeto de lançamento, vão na sua proposta.'] },
+        { titulo: 'Serviços adicionais', itens: [
+          'Produto além dos 3 do projeto: R$ 120 a R$ 300 cada.',
+          'Hora excedente: R$ 90, só com autorização prévia.',
+          'Sob orçamento: foto e vídeo profissional, embalagem exclusiva, tráfego pago, eventos, produto exclusivo.'] },
+        { titulo: 'Contrato e pendências', itens: [
+          'Marca, artes e estoque pago são seus; sem fidelidade, com aviso de 30 dias.',
+          'Na sua proposta: quem vende ao consumidor, como o valor das vendas chega até você e as notas fiscais.',
+          'Antes de começar: prova física das peças e confirmação de escopo e condições na sua proposta.'] }
+      ],
+      lojaEmHome: lojaTela === 'home', lojaEmProduto: lojaTela === 'produto', lojaEmSacola: lojaTela === 'sacola', lojaEmCheckout: lojaTela === 'checkout', lojaEmOk: lojaTela === 'ok', lojaForaOk: lojaTela !== 'ok',
+      lojaTelaTxt: { home: 'vitrine', produto: 'produto', sacola: 'sacola (simulação)', checkout: 'pagamento (demonstração)', ok: 'pedido de demonstração' }[lojaTela] || '',
+      lojaHome: () => set({ loja: 'home' }), lojaSacola: () => set({ loja: 'sacola', compraDemo: true }), lojaVerColecao: () => set({ loja: 'produto', prod: prodK, foto: 0 }),
+      fichaAberta: !!st.fichaAberta, fichaSeta: st.fichaAberta ? '−' : '+', toggleFicha: () => set({ fichaAberta: !st.fichaAberta }),
+      lojaQtdTxt: DROP.length + ' produtos',
+      vitrine: DROP.map((d) => ({ nome: d.nome, img: d.sim, alt: d.nome + ' preto com a marca RITMO 5K, simulação digital', varejoTxt: brl(PRODUTOS[d.k].v), precoVitrine: st.compraDemo ? brl(PRODUTOS[d.k].v) : 'Ver a peça', abrir: () => set({ loja: 'produto', prod: d.k, foto: 0, fichaAberta: false }) })),
+      prodAtual: prodAtual, fotoAtual: fotos[foto].src, fotoTag: TAG[fotos[foto].tipo], fotoLegenda: fotos[foto].legenda, fotoBg: BG[fotos[foto].tipo], fotoAlt: dProd.nome + ' · ' + fotos[foto].legenda + ' (' + TAG[fotos[foto].tipo] + ')',
+      galeria: fotos.map((g, i) => ({ src: g.src, n: String(i + 1), rotulo: 'Foto ' + (i + 1) + ': ' + TAG[g.tipo], bg: BG[g.tipo], on: i === foto, border: i === foto ? '2px solid #0F1A2B' : '1px solid #e3e5e8', pick: () => set({ foto: i }) })),
+      sacolaQtd: String(sacolaQtd), temSacola: sacolaQtd > 0, semSacola: sacolaQtd === 0,
+      itensSacola: sacolaKs.map((k) => ({ nome: dropDe(k).nome, img: dropDe(k).sim, qtd: String(sacola[k]), unitTxt: brl(PRODUTOS[k].v), menosLabel: 'Diminuir ' + dropDe(k).nome, maisLabel: 'Aumentar ' + dropDe(k).nome, totalTxt: brl(sacola[k] * PRODUTOS[k].v), menos: () => setQtd(k, sacola[k] - 1), mais: () => setQtd(k, sacola[k] + 1), remover: () => setQtd(k, 0) })),
+      addSacola: () => { const s = Object.assign({}, sacola); s[prodK] = Math.min((s[prodK] || 0) + 1, qDe(prodK)); set({ sacola: s, loja: 'sacola', compraDemo: true }); },
+      calcFrete: () => set({ freteCalc: true, frete: st.frete || 'pac' }), freteVisivel: !!st.freteCalc,
+      fretes: FRETES.map((f) => ({ nome: f.nome, prazo: f.prazo, valorTxt: brl(f.valor), on: st.frete === f.id, border: st.frete === f.id ? '2px solid #0F1A2B' : '1px solid #e3e5e8', pick: () => set({ frete: f.id }) })),
+      subtotalTxt: brl(subtotal), freteTxt: freteSel ? brl(freteSel.valor) + ' (' + freteSel.nome + ', exemplo)' : 'estime pelo CEP', totalTxt: brl(total),
+      freteEscolhidoTxt: freteSel ? 'Frete ' + freteSel.nome + ' · ' + brl(freteSel.valor) + ' (exemplo; prazo pelo CEP na loja real)' : 'Frete: estime na sacola',
+      irCheckout: () => set({ loja: 'checkout' }), pagar: () => set({ loja: 'ok', sacola: {}, frete: null, freteCalc: false }),
+      formasPag: [['pix', 'Pix'], ['cartao', 'Cartão de crédito']].map((f) => ({ label: f[1], on: st.formaPag === f[0], border: st.formaPag === f[0] ? '2px solid #0F1A2B' : '1px solid #e3e5e8', pick: () => set({ formaPag: f[0] }) }))
+    };
+  }
+}
+
+
+window.__startColab(Component);
+</script>
+</body>
+</html>
