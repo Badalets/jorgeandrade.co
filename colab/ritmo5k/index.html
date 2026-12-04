@@ -505,6 +505,7 @@ html,body{margin:0;height:100%}
           <div class="br-resumo" style="display:flex;flex-direction:column;gap:12px">
             <div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',monospace;font-size:30px;color:#9AACFF">{{invTxt}}</span><span style="font-size:15px;font-weight:600">para começar</span></span><span style="font-size:13px;line-height:1.45;color:#C9CED6">1º lote {{compraTxt}} + projeto de lançamento {{implTotalTxt}}</span></div>
             <div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid #33353A;padding-top:10px"><span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',monospace;font-size:24px">{{mensalTxt}}/mês</span><span style="font-size:15px;font-weight:600">com a loja no ar</span></span><span style="font-size:13px;line-height:1.45;color:#C9CED6">Plano {{planoNome}}. Despacho e armazenagem em “Ver taxas e detalhes”; o frete é pago por quem compra.</span></div>
+            <div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid #33353A;padding-top:10px"><span style="font-size:15px;font-weight:600">Como você paga</span><span style="font-size:13px;line-height:1.45;color:#C9CED6">Projeto de lançamento no aceite da proposta, no Pix ou no cartão em até 3×. Lote no Pix com {{pixPctTxt}} de desconto ({{pixValorTxt}}) ou no cartão em até 3× sem juros ({{parc3Txt}}); em mais vezes, com os juros do cartão. A produção começa com o lote pago.</span></div>
           </div>
         </div>
         </div>
@@ -987,7 +988,7 @@ class Component extends DCLogic {
       'Mês 1 = primeiro mês com a loja no ar. Antes disso (mês 0) saem o 1º lote e o projeto.',
       'Venda constante de ' + st.ritmo + ' peças por mês, estimada por você.',
       'Reposição: quando o estoque acaba, o mesmo lote é comprado e pago à vista naquele mês. Na prática ele é pedido ~15 dias antes (prazo de produção), o que antecipa esse pagamento.',
-      'Lote pago com preço cheio. No Pix o lote sai ' + Math.round(c.pixPct * 100) + '% mais barato (' + brl0(c.pixDesconto) + ' a menos); no cartão o pagamento é dividido, o que alivia o caixa dos primeiros meses.',
+      'Lote pago com preço cheio. No Pix o lote sai ' + Math.round(c.pixPct * 100) + '% mais barato (' + brl0(c.pixDesconto) + ' a menos); no cartão, até 3× sem juros, o que alivia o caixa dos primeiros meses.',
       'Armazenagem: cada lote tem 60 dias de carência; depois, o que passar da franquia do plano (' + c.plano.franq + (c.plano.franq === 1 ? ' caixa média' : ' caixas médias') + ') paga R$ 8 por caixa média/mês. Coleção estimada em ~' + num(c.caixas, 1) + ' caixas médias.',
       'Não entram: frete (pago por quem compra, no checkout, em linha própria), tráfego pago e serviços extraordinários.',
       'Caixas médias por peça: estimativa pelo peso e volume (Endurance 1000: 25; Recovery Cup: 51; Pace Cap: 292).',
@@ -1011,7 +1012,7 @@ class Component extends DCLogic {
     const naoEsc = ORDEM.filter((k) => ativosK.indexOf(k) < 0 && PRODUTOS[k].estoqueForn > 0);
     const lojaTela = st.loja;
     const kpiEsc = { bg: '#ffffff', fg: '#17181A', fgMuted: '#5C5F66' }, kpiDark = { bg: '#0F1A2B', fg: '#C8F031', fgMuted: '#C9CED6' };
-    const parcTxt = c.parc + '× de ' + brl0(c.parcValor);
+    const parc3Txt = '3× de ' + brl0(c.compra / 3);
     return {
       pageBg: ap === 'entrada' ? '#111214' : dark ? '#0F1A2B' : '#F7F4EE', headFg: dark ? '#ffffff' : '#17181A', headMuted: dark ? '#C9CED6' : '#5C5F66',
       backBorder: dark ? '#3a4a63' : '#cfc9bd', footLine: dark ? '#22324A' : '#E6E1D7',
@@ -1059,7 +1060,7 @@ class Component extends DCLogic {
       itensProposta: c.ativos.map((a) => ({ nome: a.p.nome, q: String(a.q), valor: brl0(a.q * a.p.t[a.q]) })),
       resumoColecao: c.ativos.length + (c.ativos.length === 1 ? ' produto · ' : ' produtos · ') + c.pecas + ' peças no 1º lote',
       implLinha: c.adicionais ? 'Projeto de lançamento (3 produtos + ' + c.adicionais + (c.adicionais > 1 ? ' adicionais' : ' adicional') + ')' : 'Projeto de lançamento (até 3 produtos)',
-      implTotalTxt: brl0(c.implTotal),
+      implTotalTxt: brl0(c.implTotal), pixPctTxt: Math.round(c.pixPct * 100) + '%', pixValorTxt: brl0(c.pixValor), parc3Txt: parc3Txt,
       pecasTxt: String(c.pecas), compraTxt: brl0(c.compra), invTxt: brl0(c.investimento), mensalTxt: brl0(c.mensal),
       abrirLoja: () => set({ loja: 'home' }), fecharLoja: () => set({ loja: null }),
       verOperacao: () => set({ loja: null, step: 6, ops: 'jornada' }), sairLoja: () => set({ loja: null, step: 5 }), lojaParaGanhos: () => set({ loja: null, step: 7 }),
@@ -1101,7 +1102,7 @@ class Component extends DCLogic {
         { p: 'O que o projeto de lançamento inclui?', r: 'Briefing de até 60 min, coleção de até 3 produtos (1 cor e 1 arte por produto), mockups, loja com o tema da sua marca e o kit de criativos de lançamento: calendário de 4 semanas, 3 roteiros de vídeo, 5 stories, legendas e lista de espera. Produto além de 3: R$ 120 a R$ 300 cada, conforme a complexidade. Não inclui sessão profissional de foto ou vídeo, embalagem exclusiva nem tráfego pago.' },
         { p: 'Quanto tempo até a loja ir ao ar?', r: 'Até 15 dias úteis para montar a loja a partir do modelo, com marca e dados completos, e 15 dias úteis de produção depois da aprovação da aplicação e do lote. As duas frentes correm em paralelo; a loja vai ao ar com checkout e estoque prontos. Os prazos finais entram na proposta.' },
         { p: 'Qual plano escolher?', r: 'Start (' + brl0(PLANOS.Start.m) + '/mês): loja, checkout, despacho, rastreio e relatório mensal; atendimento, trocas e devoluções ficam com você. Growth (' + brl0(PLANOS.Growth.m) + '/mês): tudo do Start, pós-venda assistido pela CoLab (com escopo e limites na proposta), relatório com giro, plano de reposição e 1 reunião por mês. CoLab Scale: sob consulta, para operação sob medida. A mensalidade conta a partir da loja no ar.' },
-        { p: 'Como funciona o primeiro lote?', r: 'Você compra as peças pelo preço da tabela de cada lote, já com a sua marca aplicada. Mínimo de 10 peças por produto. Na configuração atual (' + c.pecas + ' peças) o lote sai por ' + brl0(c.compra) + '; com o projeto de lançamento, ' + brl0(c.investimento) + ' para começar. Pix com desconto ou cartão parcelado, nas condições da proposta.' },
+        { p: 'Como funciona o primeiro lote?', r: 'Você compra as peças pelo preço da tabela de cada lote, já com a sua marca aplicada. Mínimo de 10 peças por produto. Na configuração atual (' + c.pecas + ' peças) o lote sai por ' + brl0(c.compra) + '; com o projeto de lançamento, ' + brl0(c.investimento) + ' para começar. Pix com desconto ou cartão em até 3× sem juros; a produção começa com o lote pago.' },
         { p: 'Posso incluir produtos ou repor o estoque depois?', r: 'Reposição é um novo lote de uma peça que já está na loja, pelo preço da tabela do lote, sem novo projeto; a produção leva cerca de 15 dias úteis. Produto novo depois do lançamento é orçado em proposta própria.' },
         { p: 'O que eu vejo no painel?', r: 'Vendas, pedidos com status e rastreio, estoque por peça e o financeiro do mês. Nesta página ele aparece com números de exemplo; o seu painel mostra os números reais da sua loja.' },
         { p: 'Quem atende quem compra, troca e devolve?', r: 'Depende do plano. No Start, atendimento, trocas e devoluções ficam com você. No Growth, a CoLab assume o pós-venda com escopo e limites descritos na proposta. Em todos os planos a CoLab cuida de produção, estoque, separação, embalagem e despacho.' },
@@ -1127,8 +1128,8 @@ class Component extends DCLogic {
           'Reposição: novo lote de uma peça que já está na loja, pelo preço da tabela do lote, sem novo projeto. Produto novo depois do lançamento: orçado na sua proposta.'] },
         { titulo: 'Condições de pagamento do lote', itens: [
           'Pix: ' + Math.round(c.pixPct * 100) + '% de desconto sobre o lote (' + brl0(c.pixValor) + '). 5% até R$ 9.999; 10% a partir de R$ 10 mil.',
-          'Cartão: até ' + parcTxt + ' (3× até R$ 4.999; 6× a partir de R$ 5 mil; 10× a partir de R$ 10 mil; 12× a partir de R$ 20 mil).',
-          'O desconto e o parcelamento valem para os produtos. As condições finais, inclusive do projeto de lançamento, vão na sua proposta.'] },
+          'Cartão: até 3× sem juros (' + parc3Txt + '); em mais vezes, até 12×, com os juros do cartão.',
+          'Projeto de lançamento: pago no aceite da proposta, no Pix ou no cartão em até 3×.', 'A produção começa com o lote pago. A mensalidade começa no mês em que a loja vai ao ar.'] },
         { titulo: 'Serviços adicionais', itens: [
           'Produto além dos 3 do projeto: R$ 120 a R$ 300 cada.',
           'Hora excedente: R$ 90, só com autorização prévia.',
