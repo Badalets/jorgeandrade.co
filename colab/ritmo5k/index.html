@@ -57,7 +57,7 @@ button{font:inherit;cursor:pointer}
 .r5-dl dt{color:#5C5F66}.r5-dl dd{margin:0;color:#17181A}
 .r5-card-txt{padding:14px 14px 14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .r5-card-desc{font-size:14px;line-height:1.45;color:#3B3D42;max-width:34ch}
-.r5-ideal{display:flex;flex-direction:column;gap:2px;border-left:3px solid #FFD100;padding-left:9px;margin-top:2px}
+.r5-ideal{display:flex;flex-direction:column;gap:2px;border-left:3px solid #2D4BFF;padding-left:9px;margin-top:2px}
 .r5-ideal b{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5C5F66}
 .r5-ideal span{font-size:13px;line-height:1.45;color:#17181A;max-width:34ch}
 .r5-ficha{border-top:1px solid #ECEEF1;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}
@@ -89,7 +89,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid #2F6FEB;outline-off
 .co-a1{display:flex;flex-direction:column}
 .co-fig{margin:0;display:flex;flex-direction:column}
 .co-img{display:block;width:100%;height:auto;aspect-ratio:1122/1120;object-fit:cover;object-position:50% 28%;background:#17181A}
-.co-cap{padding:8px 18px 0;font-size:12px;letter-spacing:.02em;color:#9EA3AB}
+.co-cap{padding:8px 18px 0;font-size:12px;letter-spacing:.02em;color:#5C5F66}
 .co-link{min-height:44px;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:#17181A;text-decoration:underline;text-underline-offset:3px}
 .co-link svg{flex:none}
 .co-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -100,7 +100,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid #2F6FEB;outline-off
 .co-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .co-passos{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:10px}
 .co-passos li{background:#ffffff;border-radius:14px;padding:14px;display:grid;grid-template-columns:28px 1fr;gap:4px 12px;align-items:start}
-.co-passos .n{grid-row:span 2;width:28px;height:28px;border-radius:999px;background:#FFD100;color:#17181A;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.co-passos .n{grid-row:span 2;width:28px;height:28px;border-radius:999px;background:#2D4BFF;color:#ffffff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .co-quem{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#17181A;color:#ffffff;vertical-align:2px}
 @container (min-width:900px){
   .co-sec{max-width:760px;padding-left:32px !important;padding-right:32px !important}
@@ -188,7 +188,7 @@ html,body{margin:0;height:100%}
 
 <sc-if value="{{apVisivel}}" hint-placeholder-val="{{ false }}">
   <header class="br-pad" style="height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:{{apFg}}">
-    <span role="img" aria-label="CoLab" style="display:flex;align-items:center;gap:8px"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 0H100V26H26V74H100V100H20A20 20 0 0 1 0 80V20A20 20 0 0 1 20 0Z" fill="{{apFg}}"/><rect x="36" y="36" width="28" height="28" rx="3" fill="#FFD100"/></svg><span aria-hidden="true" style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.03em">CoLab</span></span>
+    <span role="img" aria-label="CoLab" style="display:flex;align-items:center;gap:8px"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 0H100V26H26V74H100V100H20A20 20 0 0 1 0 80V20A20 20 0 0 1 20 0Z" fill="{{apFg}}"/><rect x="36" y="36" width="28" height="28" rx="3" fill="#2D4BFF"/></svg><span aria-hidden="true" style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.03em">CoLab</span></span>
     <span style="font-size:12px;color:{{apMuted}}">{{apEtapa}}</span>
   </header>
   <div class="br-pad" style="flex:none;display:flex;gap:4px;padding:0 18px 8px"><sc-for list="{{apProgress}}" as="pg" hint-placeholder-count="6"><span style="flex:1;height:3px;border-radius:2px;background:{{pg.bg}}"></span></sc-for></div>
@@ -196,12 +196,12 @@ html,body{margin:0;height:100%}
     <sc-if value="{{apEntrada}}" hint-placeholder-val="{{ true }}">
       <section class="co-a1">
         <figure class="co-fig">
-          <img class="co-img" src="img/c3df6ca799fefdb4de6be1ecc4711c45.webp" alt="Boné e garrafa térmica pretos com a marca RITMO 5K, ao lado de uma caixa kraft e um cartão preto com a mesma marca, sobre fundo escuro com luz amarela. Cena ilustrativa." width="1122" height="1402">
+          <img class="co-img" src="img/hero-galeria.webp" alt="Boné e garrafa térmica pretos com a marca RITMO 5K, ao lado de uma caixa kraft e um cartão preto com a mesma marca, sobre fundo escuro. Cena ilustrativa." width="1122" height="1402">
           <figcaption class="co-cap">RITMO 5K · exemplo ilustrativo</figcaption>
         </figure>
         <div class="co-txt">
-          <h1 class="co-h1" style="color:#ffffff">Tenha a sua <span style="color:#FFD100">própria coleção.</span></h1>
-          <p class="co-p" style="color:#D5D7DB"><strong style="color:#ffffff;font-weight:600">Produtos com a sua marca, feitos para a sua comunidade usar todo dia.</strong> A gente produz, vende e entrega. Você segue criando e acompanha as vendas pelo seu painel.</p>
+          <h1 class="co-h1" style="color:#17181A">Tenha a sua <span style="color:#2D4BFF">própria coleção.</span></h1>
+          <p class="co-p" style="color:#3B3D42"><strong style="color:#17181A;font-weight:600">Produtos com a sua marca, feitos para a sua comunidade usar todo dia.</strong> A gente produz, vende e entrega. Você segue criando e acompanha as vendas pelo seu painel.</p>
         </div>
       </section>
     </sc-if>
@@ -225,7 +225,7 @@ html,body{margin:0;height:100%}
             <nav aria-label="Conheça o Jorge" style="display:flex;flex-wrap:wrap;gap:0 18px"><a class="co-link" href="https://www.instagram.com/jorgeandrade.jr/" target="_blank" rel="noopener noreferrer">Conheça o Jorge<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="co-sr"> (abre em nova aba)</span></a></nav>
           </div>
         </div>
-        <div style="background:#FFF6CC;border:1px solid #F0D766;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+        <div style="background:#E8ECFF;border:1px solid #B8C3FF;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
           <span style="display:flex;flex-direction:column;gap:2px">
             <h3 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:30px;line-height:1.05;letter-spacing:-.02em">RITMO 5K</h3>
             <span style="font-size:14px;font-weight:600;color:#3B3D42">Um projeto autoral da CoLab</span>
@@ -244,7 +244,7 @@ html,body{margin:0;height:100%}
 
 <sc-if value="{{salaVisivel}}" hint-placeholder-val="{{ true }}">
   <header class="br-pad" style="height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:{{headFg}}">
-    <span style="display:flex;align-items:center;gap:7px"><svg width="18" height="18" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 0H100V26H26V74H100V100H20A20 20 0 0 1 0 80V20A20 20 0 0 1 20 0Z" fill="{{headFg}}"/><rect x="36" y="36" width="28" height="28" rx="3" fill="#FFD100"/></svg><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:15px;letter-spacing:-.03em">CoLab</span></span>
+    <span style="display:flex;align-items:center;gap:7px"><svg width="18" height="18" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 0H100V26H26V74H100V100H20A20 20 0 0 1 0 80V20A20 20 0 0 1 20 0Z" fill="{{headFg}}"/><rect x="36" y="36" width="28" height="28" rx="3" fill="#2D4BFF"/></svg><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:15px;letter-spacing:-.03em">CoLab</span></span>
     <span style="font-size:12px;color:{{headMuted}}">apresentação CoLab · RITMO 5K</span>
   </header>
   <sc-if value="{{showProgress}}" hint-placeholder-val="{{ false }}">
@@ -257,7 +257,7 @@ html,body{margin:0;height:100%}
   <main class="br-main" style="{{mainStyle}}">
     <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
       <section style="display:flex;flex-direction:column;color:#ffffff">
-        <div class="r5-sec" style="padding:2px 18px 10px"><span style="display:inline-block;font-size:12px;font-weight:700;color:#17181A;background:#FFD100;border-radius:999px;padding:4px 10px">Projeto autoral da CoLab · demonstração</span></div>
+        <div class="r5-sec" style="padding:2px 18px 10px"><span style="display:inline-block;font-size:12px;font-weight:700;color:#ffffff;background:#2D4BFF;border-radius:999px;padding:4px 10px">Projeto autoral da CoLab · demonstração</span></div>
         <div class="r5-hero"><img class="r5-art only-m" src="img/85d2f97892e3fe3dc49483243b7acb5d.webp" alt="Pace Cap, Endurance 1000 e Recovery Cup pretos, juntos numa pista ao amanhecer. Simulação digital." width="1086" height="1448"><img class="r5-art only-d" src="img/7401241daf5d344ec9740219a14cd40d.webp" alt="Pace Cap, Endurance 1000 e Recovery Cup pretos, juntos numa pista ao amanhecer. Simulação digital." width="1672" height="941"><span class="r5-tag">simulação digital</span><div class="r5-txt"><img class="r5-logo" src="img/733537f423b2fc1e2156691a53cdcf60.svg" alt="RITMO 5K"><span class="r5-kick">ESSENTIALS / DROP 001</span><h1 class="r5-title">O RITMO<br>É NOSSO.</h1><p class="r5-sub">Dentro e fora da corrida.</p></div></div>
         <div class="r5-sec" style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px">
           <span style="font-weight:800;letter-spacing:.12em;font-size:12px;color:#C8F031">COLEÇÃO, LOJA E NÚMEROS</span>
@@ -392,7 +392,7 @@ html,body{margin:0;height:100%}
             </sc-for>
           </div>
           <div style="background:#17181A;color:#ffffff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
-            <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#FFD100">DEPOIS DA ARTE APROVADA, EM PARALELO</span>
+            <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#9AACFF">DEPOIS DA ARTE APROVADA, EM PARALELO</span>
             <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>Loja, tema e materiais</span><span style="font-family:'JetBrains Mono',monospace">previsto: até 15 dias úteis</span></div>
             <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>Produção do 1º lote</span><span style="font-family:'JetBrains Mono',monospace">15 dias (tabela da CoLab)</span></div>
             <span style="font-size:11px;line-height:1.45;color:#C9CED6">Prazos de referência. Os prazos finais, a forma de entrega e os avisos a quem compra vão na sua proposta.</span>
@@ -402,7 +402,7 @@ html,body{margin:0;height:100%}
         <sc-if value="{{opsPainel}}" hint-placeholder-val="{{ false }}">
           <div class="br-2c">
           <div style="background:#ffffff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:15px">Painel RITMO 5K · mês típico</strong><span style="font-size:11px;font-weight:700;color:#6B4E00;background:#FFF1C7;padding:4px 8px;border-radius:999px">valores demonstrativos</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:15px">Painel RITMO 5K · mês típico</strong><span style="font-size:11px;font-weight:700;color:#1F2E99;background:#E8ECFF;padding:4px 8px;border-radius:999px">valores demonstrativos</span></div>
             <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
               <div style="background:#F7F4EE;border-radius:10px;padding:10px"><span style="font-size:11px;color:#5C5F66">Vendas no mês</span><p style="margin:2px 0 0;font-family:'JetBrains Mono',monospace;font-size:14px">{{painel.pecas}}</p><span style="font-size:11px;color:#5C5F66">{{painel.pedidos}} pedidos</span></div>
               <div style="background:#F7F4EE;border-radius:10px;padding:10px"><span style="font-size:11px;color:#5C5F66">Estoque</span><p style="margin:2px 0 0;font-family:'JetBrains Mono',monospace;font-size:14px">{{painel.estoqueTotal}}</p><span style="font-size:11px;color:#5C5F66">peças restantes</span></div>
@@ -414,7 +414,7 @@ html,body{margin:0;height:100%}
               <sc-for list="{{painelEstoque}}" as="pe" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:8px;font-size:12px"><span style="width:104px;flex:none">{{pe.nome}}</span><span style="flex:1;height:10px;background:#EEEAE2;border-radius:5px;overflow:hidden"><span style="display:block;height:10px;width:{{pe.pct}};background:{{pe.cor}}"></span></span><span style="width:58px;text-align:right;font-family:'JetBrains Mono',monospace">{{pe.txt}}</span></div></sc-for>
             </div>
             <details style="border:1px solid #E6E1D7;border-radius:12px;padding:12px;font-size:12px"><summary style="font-size:13px;font-weight:700;cursor:pointer;min-height:28px">Valores ilustrativos do mês (opcional)</summary><div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:13px">Financeiro do mês</strong><span style="font-size:11px;font-weight:700;color:#6B4E00;background:#FFF1C7;padding:3px 8px;border-radius:999px">detalhado na sua proposta</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:13px">Financeiro do mês</strong><span style="font-size:11px;font-weight:700;color:#1F2E99;background:#E8ECFF;padding:3px 8px;border-radius:999px">detalhado na sua proposta</span></div>
               <div style="display:flex;justify-content:space-between"><span>Faturamento bruto</span><span style="font-family:'JetBrains Mono',monospace">{{painel.bruto}}</span></div>
               <div style="display:flex;justify-content:space-between"><span>(−) Impostos, pagamento e perdas</span><span style="font-family:'JetBrains Mono',monospace">{{painel.deducoes}}</span></div>
               <div style="display:flex;justify-content:space-between"><span>(−) Despacho (separação, embalagem e etiqueta)</span><span style="font-family:'JetBrains Mono',monospace">{{painel.ful}}</span></div>
@@ -422,7 +422,7 @@ html,body{margin:0;height:100%}
               <div style="display:flex;justify-content:space-between;font-weight:700;border-top:1px solid #E6E1D7;padding-top:6px"><span>Saldo do mês para você</span><span style="font-family:'JetBrains Mono',monospace">{{painel.saldo}}</span></div>
               <span style="font-size:11px;line-height:1.45;color:#5C5F66">Sem o estoque, que já foi pago antes. Como o valor das vendas chega até você vai detalhado na sua proposta.</span>
             </div></details>
-            <div style="background:#FFF6CC;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45"><strong>Reposição:</strong> {{painel.reposicao}}</div>
+            <div style="background:#E8ECFF;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45"><strong>Reposição:</strong> {{painel.reposicao}}</div>
             <div style="background:#EEF6DC;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45"><strong>Expansão:</strong> {{painel.expansao}}</div>
           </div>
           <p style="margin:0;font-size:12px;line-height:1.5;color:#5C5F66">Valores demonstrativos, calculados com a coleção e o ritmo escolhidos nesta apresentação (mês típico, depois do 1º mês de venda). O painel acompanha a loja desde o 1º dia; não é uma etapa a mais.</p>
@@ -469,7 +469,7 @@ html,body{margin:0;height:100%}
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><strong style="font-size:20px;font-family:'Hanken Grotesk',sans-serif">{{planoNome}}</strong><span style="font-family:'JetBrains Mono',monospace;font-size:16px;white-space:nowrap">{{mensalTxt}}/mês</span></div>
           <span style="font-size:14px;line-height:1.5;color:#3B3D42">{{planoResumo}}</span>
           <span style="font-size:12px;line-height:1.45;color:#5C5F66">O escopo completo do plano vai na sua proposta.</span>
-          <sc-if value="{{avisoScale}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:13px;line-height:1.45;color:#6B4E00;background:#FFF1C7;border-radius:10px;padding:8px 10px">O CoLab Scale é sob consulta e não entra na simulação. A simulação voltou para o Start.</span></sc-if>
+          <sc-if value="{{avisoScale}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:13px;line-height:1.45;color:#1F2E99;background:#E8ECFF;border-radius:10px;padding:8px 10px">O CoLab Scale é sob consulta e não entra na simulação. A simulação voltou para o Start.</span></sc-if>
           <button onClick="{{toggleComparar}}" aria-expanded="{{comparar}}" aria-controls="comparar-planos" style="align-self:flex-start;min-height:44px;border:0;background:transparent;padding:0;font-size:14px;font-weight:700;color:#17181A;text-decoration:underline;text-underline-offset:3px;font-family:inherit;text-align:left">{{compararTxt}}</button>
           <sc-if value="{{comparar}}" hint-placeholder-val="{{ false }}">
           <div id="comparar-planos" style="display:flex;flex-direction:column;gap:8px">
@@ -501,9 +501,9 @@ html,body{margin:0;height:100%}
         </div>
         <div class="br-col br-b3">
         <div style="background:#17181A;color:#ffffff;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:6px">
-          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#FFD100">3 · RESUMO DA PROPOSTA</span>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#9AACFF">3 · RESUMO DA PROPOSTA</span>
           <div class="br-resumo" style="display:flex;flex-direction:column;gap:12px">
-            <div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',monospace;font-size:30px;color:#FFD100">{{invTxt}}</span><span style="font-size:15px;font-weight:600">para começar</span></span><span style="font-size:13px;line-height:1.45;color:#C9CED6">1º lote {{compraTxt}} + projeto de lançamento {{implTotalTxt}}</span></div>
+            <div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',monospace;font-size:30px;color:#9AACFF">{{invTxt}}</span><span style="font-size:15px;font-weight:600">para começar</span></span><span style="font-size:13px;line-height:1.45;color:#C9CED6">1º lote {{compraTxt}} + projeto de lançamento {{implTotalTxt}}</span></div>
             <div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid #33353A;padding-top:10px"><span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',monospace;font-size:24px">{{mensalTxt}}/mês</span><span style="font-size:15px;font-weight:600">com a loja no ar</span></span><span style="font-size:13px;line-height:1.45;color:#C9CED6">Plano {{planoNome}}. Despacho e armazenagem em “Ver taxas e detalhes”; o frete é pago por quem compra.</span></div>
           </div>
         </div>
@@ -515,11 +515,11 @@ html,body{margin:0;height:100%}
         <div id="taxas-detalhes" class="br-col br-det">
         <h3 style="margin:10px 0 0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:20px;line-height:1.2">Taxas e detalhes</h3>
         <div style="background:#17181A;color:#ffffff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px">
-          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#FFD100">PAGAMENTO INICIAL</span>
+          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#9AACFF">PAGAMENTO INICIAL</span>
           <sc-for list="{{itensProposta}}" as="ip" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#D7DBE0"><span>{{ip.nome}} · {{ip.q}} peças</span><span style="font-family:'JetBrains Mono',monospace">{{ip.valor}}</span></div></sc-for>
           <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#ffffff;border-top:1px solid #33353A;padding-top:6px"><span>1º lote · {{pecasTxt}} peças</span><span style="font-family:'JetBrains Mono',monospace">{{compraTxt}}</span></div>
           <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#ffffff"><span>{{implLinha}}</span><span style="font-family:'JetBrains Mono',monospace">{{implTotalTxt}}</span></div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid #33353A;padding-top:8px"><strong style="font-size:14px">Investimento inicial</strong><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#FFD100">{{invTxt}}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid #33353A;padding-top:8px"><strong style="font-size:14px">Investimento inicial</strong><span style="font-family:'JetBrains Mono',monospace;font-size:24px;color:#9AACFF">{{invTxt}}</span></div>
         </div>
         <div style="background:#ffffff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
           <span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#5C5F66">DEPOIS, COM A LOJA NO AR</span>
@@ -535,7 +535,7 @@ html,body{margin:0;height:100%}
             </details>
           </sc-for>
         </div>
-        <p style="margin:0;font-size:12px;line-height:1.5;color:#3B3D42;background:#FFF6CC;border-radius:10px;padding:10px 12px">Preço por lote, já com a sua marca aplicada. O preço de venda é uma sugestão: quem define o preço final é você. Os valores do dia e as condições vão na sua proposta individual.</p>
+        <p style="margin:0;font-size:12px;line-height:1.5;color:#3B3D42;background:#E8ECFF;border-radius:10px;padding:10px 12px">Preço por lote, já com a sua marca aplicada. O preço de venda é uma sugestão: quem define o preço final é você. Os valores do dia e as condições vão na sua proposta individual.</p>
         <h3 style="margin:10px 0 0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:20px;line-height:1.2">Como a simulação chega a esses números</h3>
         <p class="br-full" style="margin:0;font-size:13px;line-height:1.5;color:#3B3D42">Apoio à proposta, com a mesma simulação da etapa anterior: {{ritmoTxt}} peças por mês e o plano {{planoNome}}.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -570,9 +570,9 @@ html,body{margin:0;height:100%}
     <sc-if value="{{s9}}" hint-placeholder-val="{{ false }}">
       <section class="br-s9 r5-sec" style="padding:28px 22px 20px;display:flex;flex-direction:column;gap:16px;max-width:640px">
         <div class="br-col br-g1">
-        <span style="width:56px;height:56px;border-radius:16px;background:#FFD100;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17181A" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+        <span style="width:56px;height:56px;border-radius:16px;background:#2D4BFF;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
         <h2 style="margin:0;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:30px;line-height:1.05;letter-spacing:-.03em">Seu pedido de proposta.</h2>
-        <p style="margin:0;font-size:15px;line-height:1.55;color:#17181A;background:#FFF6CC;border-radius:12px;padding:12px 14px"><strong>Bora lançar a sua?</strong> Me chama que eu te mando a proposta desta coleção com a sua marca. Pode responder a mensagem em que eu te mandei este link ou me chamar no Instagram. Nada é enviado nem cobrado por esta página.</p>
+        <p style="margin:0;font-size:15px;line-height:1.55;color:#17181A;background:#E8ECFF;border-radius:12px;padding:12px 14px"><strong>Bora lançar a sua?</strong> Me chama que eu te mando a proposta desta coleção com a sua marca. Pode responder a mensagem em que eu te mandei este link ou me chamar no Instagram. Nada é enviado nem cobrado por esta página.</p>
         <a href="https://www.instagram.com/jorgeandrade.jr/" target="_blank" rel="noopener noreferrer" style="align-self:flex-start;min-height:48px;display:inline-flex;align-items:center;padding:0 18px;border-radius:14px;background:#17181A;color:#ffffff;font-weight:700;font-size:15px;text-decoration:none">Chamar @jorgeandrade.jr no Instagram</a>
         </div>
         <div class="br-col br-g2">
@@ -664,7 +664,7 @@ html,body{margin:0;height:100%}
 
     <sc-if value="{{lojaEmSacola}}" hint-placeholder-val="{{ false }}">
       <section class="br-narrow r5-sec" style="padding:18px 16px 100px;display:flex;flex-direction:column;gap:14px;max-width:720px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h1 style="margin:0;font-size:22px;font-weight:800">Sua sacola</h1><span style="font-size:11px;font-weight:700;color:#6B4E00;background:#FFF1C7;padding:4px 9px;border-radius:999px">simulação</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h1 style="margin:0;font-size:22px;font-weight:800">Sua sacola</h1><span style="font-size:11px;font-weight:700;color:#1F2E99;background:#E8ECFF;padding:4px 9px;border-radius:999px">simulação</span></div>
         <sc-if value="{{temSacola}}" hint-placeholder-val="{{ true }}">
           <sc-for list="{{itensSacola}}" as="si" hint-placeholder-count="2">
             <div style="display:flex;gap:12px;align-items:center;border:1px solid #e3e5e8;border-radius:12px;padding:10px">
@@ -699,7 +699,7 @@ html,body{margin:0;height:100%}
 
     <sc-if value="{{lojaEmCheckout}}" hint-placeholder-val="{{ false }}">
       <section class="br-narrow r5-sec" style="padding:18px 16px 100px;display:flex;flex-direction:column;gap:14px;max-width:720px">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h1 style="margin:0;font-size:22px;font-weight:800">Pagamento</h1><span style="font-size:11px;font-weight:700;color:#6B4E00;background:#FFF1C7;padding:4px 9px;border-radius:999px">demonstração</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h1 style="margin:0;font-size:22px;font-weight:800">Pagamento</h1><span style="font-size:11px;font-weight:700;color:#1F2E99;background:#E8ECFF;padding:4px 9px;border-radius:999px">demonstração</span></div>
         <div style="border:1px solid #e3e5e8;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#5a5f64">ENTREGA (EXEMPLO)</span><span style="font-size:14px">Ana Exemplo · CEP 80000-000, Curitiba (PR)</span><span style="font-size:13px;color:#3b3f44">{{freteEscolhidoTxt}}</span></div>
         <div role="radiogroup" aria-label="Forma de pagamento (demonstração)" style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#5a5f64">FORMA DE PAGAMENTO (DEMONSTRAÇÃO)</span>
           <sc-for list="{{formasPag}}" as="fp" hint-placeholder-count="2"><button role="radio" onClick="{{fp.pick}}" aria-checked="{{fp.on}}" style="min-height:48px;border-radius:12px;border:{{fp.border}};background:#ffffff;text-align:left;padding:0 14px;font-size:14px;font-weight:600;font-family:inherit;color:#1a1a1a">{{fp.label}}</button></sc-for>
@@ -724,7 +724,7 @@ html,body{margin:0;height:100%}
     <sc-if value="{{lojaForaOk}}" hint-placeholder-val="{{ true }}"><button onClick="{{lojaVoltar}}" style="min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #4A4C52;background:transparent;color:#ffffff;font-weight:600;font-size:13px">Voltar</button></sc-if>
     <sc-if value="{{lojaForaOk}}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;line-height:1.25"><span style="font-size:12px;color:#ffffff;font-weight:600">1 de 2 · Sua loja</span><span style="font-size:10.5px;color:#C9CED6">Veja como você acompanharia suas vendas</span></span></sc-if>
     <sc-if value="{{lojaEmOk}}" hint-placeholder-val="{{ false }}"><span style="flex:1;min-width:0;padding-left:8px;font-size:12px;color:#C9CED6">1 de 2 · Sua loja</span></sc-if>
-    <button onClick="{{verPainel}}" style="min-height:44px;padding:0 14px;border-radius:12px;border:0;background:#FFD100;color:#17181A;font-weight:700;font-size:13px">Ver meu painel</button>
+    <button onClick="{{verPainel}}" style="min-height:44px;padding:0 14px;border-radius:12px;border:0;background:#2D4BFF;color:#ffffff;font-weight:700;font-size:13px">Ver meu painel</button>
   </div>
 </sc-if>
 </div>
@@ -1013,23 +1013,23 @@ class Component extends DCLogic {
     const kpiEsc = { bg: '#ffffff', fg: '#17181A', fgMuted: '#5C5F66' }, kpiDark = { bg: '#0F1A2B', fg: '#C8F031', fgMuted: '#C9CED6' };
     const parcTxt = c.parc + '× de ' + brl0(c.parcValor);
     return {
-      pageBg: ap === 'entrada' ? '#17181A' : dark ? '#0F1A2B' : '#F7F4EE', headFg: dark ? '#ffffff' : '#17181A', headMuted: dark ? '#C9CED6' : '#5C5F66',
+      pageBg: ap === 'entrada' ? '#F3F1EC' : dark ? '#0F1A2B' : '#F7F4EE', headFg: dark ? '#ffffff' : '#17181A', headMuted: dark ? '#C9CED6' : '#5C5F66',
       backBorder: dark ? '#3a4a63' : '#cfc9bd', footLine: dark ? '#22324A' : '#E6E1D7',
       mainStyle: 'flex:1;overflow-y:auto;min-height:0', lojaScroll: 'overflow-y:auto',
       salaVisivel: !lojaTela && !ap, lojaAberta: !!lojaTela, apVisivel: !lojaTela && !!ap, apEntrada: ap === 'entrada', apComo: ap === 'como',
       apNext: () => set(ap === 'entrada' ? { ap: 'como' } : { ap: null, step: 0 }), apBack: () => set({ ap: 'entrada' }),
       apLoja: () => set({ ap: null, step: 5, loja: 'home', lojaDe: 'a2' }),
-      apFg: ap === 'entrada' ? '#ffffff' : '#17181A', apMuted: ap === 'entrada' ? '#C9CED6' : '#5C5F66',
-      apFootBg: ap === 'entrada' ? '#17181A' : '#F7F4EE', apLine: ap === 'entrada' ? '#2C2E33' : '#E6E1D7',
+      apFg: '#17181A', apMuted: '#5C5F66',
+      apFootBg: ap === 'entrada' ? '#F3F1EC' : '#F7F4EE', apLine: '#E6E1D7',
       apCtaTxt: ap === 'como' ? 'Explorar a RITMO 5K' : 'Ver como funciona',
       apEtapa: ap === 'como' ? '2 de 6 · como funciona' : '1 de 6 · a oferta',
-      apProgress: [1, 2, 3, 4, 5, 6].map((i) => ({ bg: i <= (ap === 'como' ? 2 : 1) ? (ap === 'entrada' ? '#FFD100' : '#17181A') : (ap === 'entrada' ? '#3A3C42' : '#DDD8CD') })), apCtaBg: '#FFD100', apCtaFg: '#17181A',
+      apProgress: [1, 2, 3, 4, 5, 6].map((i) => ({ bg: i <= (ap === 'como' ? 2 : 1) ? (ap === 'entrada' ? '#2D4BFF' : '#17181A') : '#DDD8CD' })), apCtaBg: '#2D4BFF', apCtaFg: '#ffffff',
       showProgress: step >= 1, stepLabel: labels[step],
       progress: [1, 2, 3, 4, 5, 6].map((i) => ({ bg: i <= ETAPA ? '#17181A' : '#DDD8CD' })),
       s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5, s6: step === 6, s7: step === 7, s8: step === 8, s9: step === 9,
       showBack: step < 9 && step !== 4, back: () => set(step === 0 ? { ap: 'como' } : step === 6 ? { step: 5, loja: 'home' } : step === 7 ? { step: 6, ops: 'painel' } : { step: BACK[step] }),
       next: () => set(step === 3 ? { step: 5, loja: 'home', lojaDe: 'colecao' } : step === 4 ? { step: st.lotesDe || 7 } : { step: NEXT[step] }), ctaTxt: cta[step],
-      ctaBg: dark ? '#C8F031' : step === 8 ? '#FFD100' : '#17181A', ctaFg: dark || step === 8 ? '#17181A' : '#ffffff',
+      ctaBg: dark ? '#C8F031' : step === 8 ? '#2D4BFF' : '#17181A', ctaFg: dark ? '#17181A' : '#ffffff',
       colecaoIntro: 'Três peças pretas, uma linguagem: o Endurance 1000 puxa a venda, o Pace Cap veste a comunidade e o Recovery Cup leva a marca para o dia a dia.',
       colecao: c.ativos.map((a) => Object.assign(fmt(a.k), { q: a.q })),
       dropCards: ['garrafa', 'bone', 'copo'].map((k) => {
@@ -1049,7 +1049,7 @@ class Component extends DCLogic {
           toggleTxt: on ? 'Na coleção' : 'Incluir', toggleBg: on ? '#17181A' : '#ECE8E0', toggleFg: on ? '#ffffff' : '#17181A',
           toggle: () => { if (!on && !disponivel(k, x.q).ok) { const ok = p.lots.find((n) => disponivel(k, n).ok); setSel(k, { on: true, q: ok || x.q }); } else setSel(k, { on: !on }); },
           lotesLabel: 'Lote do ' + p.nome,
-          lots: p.lots.map((n) => { const d = disponivel(k, n), sel = n === x.q; return { label: String(n), on: sel, off: !d.ok, motivo: d.motivo, aria: n + ' peças' + (d.ok ? '' : ', indisponível: ' + d.motivo), risco: d.ok ? 'none' : 'line-through', fg: d.ok ? '#17181A' : '#8C8F96', border: sel ? '2px solid #17181A' : '1px solid #DDD8CD', bg: sel ? '#FFF6CC' : d.ok ? '#ffffff' : '#F3F1EC', pick: () => { if (d.ok) setSel(k, { q: n }); } }; }),
+          lots: p.lots.map((n) => { const d = disponivel(k, n), sel = n === x.q; return { label: String(n), on: sel, off: !d.ok, motivo: d.motivo, aria: n + ' peças' + (d.ok ? '' : ', indisponível: ' + d.motivo), risco: d.ok ? 'none' : 'line-through', fg: d.ok ? '#17181A' : '#8C8F96', border: sel ? '2px solid #17181A' : '1px solid #DDD8CD', bg: sel ? '#E8ECFF' : d.ok ? '#ffffff' : '#F3F1EC', pick: () => { if (d.ok) setSel(k, { q: n }); } }; }),
           precoTxt: brl(p.t[x.q]), loteTxt: brl0(p.t[x.q] * x.q),
           nota: 'Mínimo ' + p.min + ' peças · produção em 15 dias úteis · ' + p.estoqueForn.toLocaleString('pt-BR') + ' disponíveis em preto (posição de ' + p.estoqueData + ').'
         };
@@ -1076,7 +1076,7 @@ class Component extends DCLogic {
       ganhoResSub: 'A loja vende, a CoLab entrega e você acompanha pelo painel. Sua marca ganha presença no dia a dia da comunidade e a coleção vira uma renda a mais.', voltarInicio: () => set({ ap: 'entrada', step: 0, loja: null }),
       opsTabs: [['painel', 'Seu painel'], ['jornada', 'Jornada do pedido']].map((t) => ({ label: t[1], on: st.ops === t[0], bg: st.ops === t[0] ? '#17181A' : '#ECE8E0', fg: st.ops === t[0] ? '#ffffff' : '#17181A', pick: () => set({ ops: t[0] }) })),
       opsJornada: st.ops === 'jornada', opsPainel: st.ops === 'painel',
-      jornada: jornadaBase.map((j, i) => ({ n: String(i + 1), t: j[0], quem: j[1], d: j[2], quemBg: j[1] === 'CoLab' ? '#17181A' : j[1] === 'Comunidade' ? '#ECE8E0' : '#FFD100', quemFg: j[1] === 'CoLab' ? '#ffffff' : '#17181A', bg: i === 0 || i === 5 ? '#FFD100' : '#17181A', fg: i === 0 || i === 5 ? '#17181A' : '#ffffff', linha: i === 5 ? 'transparent' : '#DDD8CD' })),
+      jornada: jornadaBase.map((j, i) => ({ n: String(i + 1), t: j[0], quem: j[1], d: j[2], quemBg: j[1] === 'CoLab' ? '#17181A' : j[1] === 'Comunidade' ? '#ECE8E0' : '#B8C3FF', quemFg: j[1] === 'CoLab' ? '#ffffff' : '#17181A', bg: i === 0 || i === 5 ? '#B8C3FF' : '#17181A', fg: i === 0 || i === 5 ? '#17181A' : '#ffffff', linha: i === 5 ? 'transparent' : '#DDD8CD' })),
       painelEstoque: painelEstoque,
       painel: {
         pecas: st.ritmo + ' peças', pedidos: String(Math.round(c.mes.pedidos)), estoqueTotal: String(painelEstoque.reduce((a2, x) => a2 + x.n, 0)), bruto: brl0(c.mes.bruto), deducoes: brl0(-c.mes.deducoes), ful: brl0(-c.mes.ful), mensal: brl0(-c.mensal), saldo: brl0(c.mes.resultado),
@@ -1084,8 +1084,8 @@ class Component extends DCLogic {
         expansao: naoEsc.length ? PRODUTOS[naoEsc[0]].curto + ' como drop, em lista de espera, antes de produzir.' : 'coleção completa; próximo passo é um drop sazonal.'
       },
       planoNome: st.plano,
-      ritmos: [10, 25, 50].map((r) => ({ label: r + '/mês', on: r === st.ritmo, border: r === st.ritmo ? '2px solid #17181A' : '1px solid #DDD8CD', bg: r === st.ritmo ? '#FFF6CC' : '#ffffff', pick: () => set({ ritmo: r }) })),
-      planosChips: ['Start', 'Growth'].map((p) => ({ label: p + ' · ' + brl0(PLANOS[p].m), on: p === st.plano, border: p === st.plano ? '2px solid #17181A' : '1px solid #DDD8CD', bg: p === st.plano ? '#FFF6CC' : '#ffffff', pick: () => set({ plano: p }) })),
+      ritmos: [10, 25, 50].map((r) => ({ label: r + '/mês', on: r === st.ritmo, border: r === st.ritmo ? '2px solid #17181A' : '1px solid #DDD8CD', bg: r === st.ritmo ? '#E8ECFF' : '#ffffff', pick: () => set({ ritmo: r }) })),
+      planosChips: ['Start', 'Growth'].map((p) => ({ label: p + ' · ' + brl0(PLANOS[p].m), on: p === st.plano, border: p === st.plano ? '2px solid #17181A' : '1px solid #DDD8CD', bg: p === st.plano ? '#E8ECFF' : '#ffffff', pick: () => set({ plano: p }) })),
       kpis: [
         Object.assign({ l: 'Contribuição estimada por peça', v: c.pecas ? brl0(c.mc / c.pecas) : '—' }, kpiEsc),
         Object.assign({ l: c.payback ? 'Recuperação estimada do investimento inicial (não garantida)' : 'Recuperação do investimento inicial', v: c.payback ? (c.payback === 1 ? '1 mês' : c.payback + ' meses') : 'não ocorre em 36 meses' }, kpiEsc)
