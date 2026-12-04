@@ -89,7 +89,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid #2F6FEB;outline-off
 .co-a1{display:flex;flex-direction:column}
 .co-fig{margin:0;display:flex;flex-direction:column}
 .co-img{display:block;width:100%;height:auto;aspect-ratio:1122/1120;object-fit:cover;object-position:50% 28%;background:#17181A}
-.co-cap{padding:8px 18px 0;font-size:12px;letter-spacing:.02em;color:#5C5F66}
+.co-cap{padding:8px 18px 0;font-size:12px;letter-spacing:.02em;color:#9EA3AB}
 .co-link{min-height:44px;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;color:#17181A;text-decoration:underline;text-underline-offset:3px}
 .co-link svg{flex:none}
 .co-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -200,8 +200,8 @@ html,body{margin:0;height:100%}
           <figcaption class="co-cap">RITMO 5K · exemplo ilustrativo</figcaption>
         </figure>
         <div class="co-txt">
-          <h1 class="co-h1" style="color:#17181A">Tenha a sua <span style="color:#2D4BFF">própria coleção.</span></h1>
-          <p class="co-p" style="color:#3B3D42"><strong style="color:#17181A;font-weight:600">Produtos com a sua marca, feitos para a sua comunidade usar todo dia.</strong> A gente produz, vende e entrega. Você segue criando e acompanha as vendas pelo seu painel.</p>
+          <h1 class="co-h1" style="color:#ffffff">Tenha a sua <span style="color:#9AACFF">própria coleção.</span></h1>
+          <p class="co-p" style="color:#D5D7DB"><strong style="color:#ffffff;font-weight:600">Produtos com a sua marca, feitos para a sua comunidade usar todo dia.</strong> A gente produz, vende e entrega. Você segue criando e acompanha as vendas pelo seu painel.</p>
         </div>
       </section>
     </sc-if>
@@ -1013,17 +1013,17 @@ class Component extends DCLogic {
     const kpiEsc = { bg: '#ffffff', fg: '#17181A', fgMuted: '#5C5F66' }, kpiDark = { bg: '#0F1A2B', fg: '#C8F031', fgMuted: '#C9CED6' };
     const parcTxt = c.parc + '× de ' + brl0(c.parcValor);
     return {
-      pageBg: ap === 'entrada' ? '#F3F1EC' : dark ? '#0F1A2B' : '#F7F4EE', headFg: dark ? '#ffffff' : '#17181A', headMuted: dark ? '#C9CED6' : '#5C5F66',
+      pageBg: ap === 'entrada' ? '#111214' : dark ? '#0F1A2B' : '#F7F4EE', headFg: dark ? '#ffffff' : '#17181A', headMuted: dark ? '#C9CED6' : '#5C5F66',
       backBorder: dark ? '#3a4a63' : '#cfc9bd', footLine: dark ? '#22324A' : '#E6E1D7',
       mainStyle: 'flex:1;overflow-y:auto;min-height:0', lojaScroll: 'overflow-y:auto',
       salaVisivel: !lojaTela && !ap, lojaAberta: !!lojaTela, apVisivel: !lojaTela && !!ap, apEntrada: ap === 'entrada', apComo: ap === 'como',
       apNext: () => set(ap === 'entrada' ? { ap: 'como' } : { ap: null, step: 0 }), apBack: () => set({ ap: 'entrada' }),
       apLoja: () => set({ ap: null, step: 5, loja: 'home', lojaDe: 'a2' }),
-      apFg: '#17181A', apMuted: '#5C5F66',
-      apFootBg: ap === 'entrada' ? '#F3F1EC' : '#F7F4EE', apLine: '#E6E1D7',
+      apFg: ap === 'entrada' ? '#ffffff' : '#17181A', apMuted: ap === 'entrada' ? '#C9CED6' : '#5C5F66',
+      apFootBg: ap === 'entrada' ? '#111214' : '#F7F4EE', apLine: ap === 'entrada' ? '#2C2E33' : '#E6E1D7',
       apCtaTxt: ap === 'como' ? 'Explorar a RITMO 5K' : 'Ver como funciona',
       apEtapa: ap === 'como' ? '2 de 6 · como funciona' : '1 de 6 · a oferta',
-      apProgress: [1, 2, 3, 4, 5, 6].map((i) => ({ bg: i <= (ap === 'como' ? 2 : 1) ? (ap === 'entrada' ? '#2D4BFF' : '#17181A') : '#DDD8CD' })), apCtaBg: '#2D4BFF', apCtaFg: '#ffffff',
+      apProgress: [1, 2, 3, 4, 5, 6].map((i) => ({ bg: i <= (ap === 'como' ? 2 : 1) ? (ap === 'entrada' ? '#9AACFF' : '#17181A') : (ap === 'entrada' ? '#3A3C42' : '#DDD8CD') })), apCtaBg: '#2D4BFF', apCtaFg: '#ffffff',
       showProgress: step >= 1, stepLabel: labels[step],
       progress: [1, 2, 3, 4, 5, 6].map((i) => ({ bg: i <= ETAPA ? '#17181A' : '#DDD8CD' })),
       s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5, s6: step === 6, s7: step === 7, s8: step === 8, s9: step === 9,
