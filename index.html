@@ -126,6 +126,21 @@ p:last-child{margin-bottom:0}
 .segue a{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:20px;text-decoration:none;border-bottom:2px solid var(--laranja);padding-bottom:2px;transition:color .2s}
 .segue a:hover{color:#B2461A}
 
+/* segundo projeto na seção 02 */
+.projeto{margin-top:clamp(36px,5vw,56px);padding-top:clamp(28px,4vw,40px);border-top:1px solid rgba(23,23,23,.14)}
+
+/* esteira */
+.esteira{padding:clamp(44px,7vw,96px) 0;border-bottom:1px solid rgba(244,241,232,.14)}
+.esteira .olho{color:var(--concreto)}
+.esteira .num{color:var(--laranja)}
+.esteira h2{font-size:clamp(56px,14.5vw,128px);margin:.24em 0 .5em;max-width:12ch}
+.etapas{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.etapas li{display:grid;grid-template-columns:auto 1fr;align-content:start;column-gap:18px;padding:22px 0;border-top:1px solid rgba(244,241,232,.14)}
+.etapas .n{font-family:var(--display);font-weight:800;color:var(--laranja);font-size:clamp(30px,3vw,40px);line-height:1;grid-row:1 / 3}
+.etapas h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(24px,1.6vw + 16px,32px);line-height:1;letter-spacing:.01em;margin:.05em 0 .35em}
+.etapas p{margin:0;color:var(--off);opacity:.85;font-size:clamp(16px,.4vw + 14px,18px);line-height:1.5;max-width:34ch}
+.esteira .acoes{margin-top:clamp(28px,4vw,44px)}
+
 /* conexão */
 .conexao{padding:clamp(44px,7vw,96px) 0 clamp(40px,6vw,72px)}
 .conexao .olho{color:var(--concreto)}
@@ -183,6 +198,12 @@ p:last-child{margin-bottom:0}
   .conexao .lado{grid-column:9 / 13;padding-bottom:.6em}
   .acoes{flex-direction:column}
   .btn{min-width:0}
+  .esteira .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+  .esteira .olho,.esteira h2{grid-column:1 / 13}
+  .etapas{grid-column:1 / 13;grid-template-columns:repeat(4,1fr);column-gap:24px}
+  .etapas li{grid-template-columns:1fr;padding:26px 0 0}
+  .etapas .n{grid-row:auto;margin-bottom:.4em}
+  .esteira .acoes{grid-column:1 / 5}
 }
 </style>
 </head>
@@ -243,6 +264,11 @@ p:last-child{margin-bottom:0}
             <p class="prova"><span class="quad" aria-hidden="true"></span>16 anos de Flic.</p>
             <p>Uma empresa que fundei e que carrega muito do que aprendi ao longo da minha trajetória. Foi nela que muitas das minhas ideias ganharam forma, conectando criatividade, negócios e tecnologia.</p>
             <a class="link-flic" href="https://www.flicbrindes.com.br/?utm_source=jorgeandrade.co&amp;utm_medium=referral&amp;utm_campaign=site_pessoal" target="_blank" rel="noopener">Conheça a Flic <span aria-hidden="true">↗</span><span class="sr"> (abre em nova aba)</span></a>
+            <div class="projeto">
+              <p class="prova"><span class="quad" aria-hidden="true"></span>Desconto Zero</p>
+              <p>Um sistema para quem vende para o mesmo cliente mais de uma vez. Ele mostra quem sumiu da sua base, quanto esse cliente valia e a mensagem pronta para chamar de volta, sem começar pelo desconto.</p>
+              <a class="link-flic" href="https://descontozero.com.br/?utm_source=jorgeandrade.co&amp;utm_medium=referral&amp;utm_campaign=site_pessoal&amp;utm_content=o_que_construi" target="_blank" rel="noopener">Fazer o diagnóstico grátis <span aria-hidden="true">↗</span><span class="sr"> (abre em nova aba)</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -266,6 +292,22 @@ p:last-child{margin-bottom:0}
       </div>
     </div>
   </div>
+
+  <section class="esteira" aria-labelledby="s5">
+    <div class="wrap">
+      <p class="olho surge"><span class="num">04</span> / A esteira</p>
+      <h2 id="s5" class="disp surge">Começo, meio e fim.</h2>
+      <ol class="etapas surge">
+        <li><span class="n" aria-hidden="true">1</span><h3>Diagnóstico grátis</h3><p>Você descobre quanto dinheiro está parado na sua base.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>Desconto Zero</h3><p>O sistema que traz seu cliente de volta, sem desconto e sem anúncio.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Operação</h3><p>Quando a base cresce, a gente cuida da recorrência por você.</p></li>
+        <li><span class="n" aria-hidden="true">4</span><h3>Flic</h3><p>Sua marca aparecendo fora da tela, com a estrutura de 16 anos.</p></li>
+      </ol>
+      <div class="acoes surge">
+        <a class="btn btn-1" href="https://descontozero.com.br/?utm_source=jorgeandrade.co&amp;utm_medium=referral&amp;utm_campaign=site_pessoal&amp;utm_content=esteira" target="_blank" rel="noopener"><span>Começar pelo diagnóstico</span><span aria-hidden="true">↗</span><span class="sr"> (abre em nova aba)</span></a>
+      </div>
+    </div>
+  </section>
 
   <section class="conexao" aria-labelledby="s4">
     <div class="wrap">
