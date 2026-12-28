@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>12 perguntas para quem tem um negócio | Jorge Andrade Jr.</title>
+<title>11 perguntas para quem tem um negócio | Jorge Andrade Jr.</title>
 <meta name="description" content="Uma pesquisa anônima do Jorge Andrade Jr. com donos de negócio.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#171717">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="12 perguntas para quem tem um negócio">
+<meta property="og:title" content="11 perguntas para quem tem um negócio">
 <meta property="og:description" content="Pesquisa anônima. Você responde com um toque.">
 <meta property="og:url" content="https://jorgeandrade.co/pesquisa/">
 <meta property="og:image" content="https://jorgeandrade.co/assets/img/og.jpg">
@@ -76,7 +76,6 @@ var P=[
  {id:"pagou",t:"Você já pagou por uma ferramenta para cuidar dos seus clientes?",o:[["pago","Sim, pago hoje"],["parei","Já paguei e parei"],["gratis","Só usei de graça"],["nunca","Nunca usei"]]},
  {id:"ia",t:"Você já usou inteligência artificial para chamar um cliente de volta?",o:[["sempre","Sim, uso sempre"],["algumas","Sim, algumas vezes"],["outro_uso","Uso IA, mas nunca para isso"],["nao_uso","Não uso IA"]]},
  {id:"outros",t:"E os donos de negócio que você conhece: quantos chamam de volta quem parou de comprar?",o:[["todos","Quase todos"],["metade","Mais ou menos metade"],["poucos","Poucos"],["nenhum","Quase nenhum"],["nao_sei","Não sei dizer"]]},
- {id:"preco",t:"Quanto você pagaria por um ano de uma ferramenta assim?",d:"Ela mostra quem parou de comprar, deixa a mensagem pronta e dá pontos para quem volta.",o:[["97","Até R$ 97"],["297","De R$ 98 a R$ 297"],["697","De R$ 298 a R$ 697"],["mais","Mais de R$ 697"],["gratis","Só usaria de graça"],["nao","Não usaria"]]},
  {id:"aberta",t:"O que você mais quer resolver com os seus clientes em 2027?",d:"Escreva do seu jeito. Se preferir, pode pular.",livre:true}
 ];
 var q=new URLSearchParams(location.search), ORIG={a:"amigos",i:"indicacao",s:"story",n:"anuncio",b:"bio",t:"teste"};
@@ -94,7 +93,7 @@ function grava(fim){var c={p_id:id,p_pesquisa:PESQUISA,p_origem:origem,p_respost
 function el(h){tela.innerHTML=h;window.scrollTo(0,0);var t=tela.querySelector("h1,h2");if(t&&comecou){t.tabIndex=-1;t.focus({preventScroll:true})}}
 function progresso(){barra.style.width=(terminou?100:Math.max(i,0)/P.length*100)+"%";volta.hidden=terminou||i<0}
 function abertura(){i=-1;progresso();
-  el('<h1>12 perguntas para quem tem um negócio</h1><div class="texto"><p>Estou ajustando meus planos para 2027 e quero ouvir quem também tem um negócio.</p><p>É anônimo e você responde com um toque. Só a última é de escrever, e dá para pular. Conte como é no seu dia a dia, mesmo o que ainda não está do jeito que você gostaria.</p></div><div class="quem"><img src="../assets/img/jorge-480.jpg" alt="" width="58" height="58"><div><b>Jorge Andrade Jr.</b><span>Empreendedor em Curitiba</span></div></div><button class="btn" id="ir" type="button"><span>Começar</span><span aria-hidden="true">→</span></button><p class="nota">Suas respostas vão me ajudar em um projeto para donos de negócio. Guardo só o que você responder e por qual link chegou.</p>');
+  el('<h1>11 perguntas para quem tem um negócio</h1><div class="texto"><p>Estou ajustando meus planos para 2027 e quero ouvir quem também tem um negócio.</p><p>É anônimo e você responde com um toque. Só a última é de escrever, e dá para pular. Conte como é no seu dia a dia, mesmo o que ainda não está do jeito que você gostaria.</p></div><div class="quem"><img src="../assets/img/jorge-480.jpg" alt="" width="58" height="58"><div><b>Jorge Andrade Jr.</b><span>Empreendedor em Curitiba</span></div></div><button class="btn" id="ir" type="button"><span>Começar</span><span aria-hidden="true">→</span></button><p class="nota">Suas respostas vão me ajudar em um projeto para donos de negócio. Guardo só o que você responder e por qual link chegou.</p>');
   document.getElementById("ir").onclick=function(){comecou=true;i=0;grava(false).catch(function(){});pergunta()}}
 function pergunta(){progresso();var p=P[i],h='<p class="passo">Pergunta '+(i+1)+' de '+P.length+'</p><h2>'+p.t+'</h2>'+(p.d?'<p class="dica">'+p.d+'</p>':'');
   if(p.livre){el(h+'<textarea id="livre" maxlength="600" aria-label="Sua resposta"></textarea><button class="btn" id="ok" type="button"><span>Enviar respostas</span><span aria-hidden="true">→</span></button><p class="erro" id="erro" role="alert"></p>');
@@ -119,15 +118,15 @@ function avanca(){i++;grava(false).catch(function(){});pergunta()}
 function envia(b){if(b){b.disabled=true;b.firstChild.textContent="Enviando…"}
   grava(true).then(fim).catch(function(){if(b){b.disabled=false;b.firstChild.textContent="Tentar de novo";document.getElementById("erro").textContent="Não consegui enviar. Confira a internet e toque de novo."}else fim()})}
 function fim(){terminou=true;progresso();var dono=r.ramo!=="nenhum";
-  var link="https://jorgeandrade.co/pesquisa/?o=i", msg="O Jorge Andrade está fazendo uma pesquisa anônima com quem tem um negócio. São 12 perguntas, respondidas com um toque:\n\n"+link;
+  var link="https://jorgeandrade.co/pesquisa/?o=i", msg="O Jorge Andrade está fazendo uma pesquisa anônima com quem tem um negócio. São 11 perguntas, respondidas com um toque:\n\n"+link;
   el('<h1>Obrigado<span class="ponto">.</span></h1><div class="texto"><p>'+(dono?'Sua resposta chegou e vai me ajudar bastante.':'Esta pesquisa é para quem tem um negócio.')+'</p></div><h2 style="font-size:30px;margin-bottom:0">Conhece alguém que tem um negócio?</h2><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'"><span>Enviar no WhatsApp</span><span aria-hidden="true">→</span></a>'+
-  (dono?'<div class="parte" id="contato"><h2>Quer ver o resultado?</h2><p class="nota" style="margin:0">Deixe seu WhatsApp e eu te mando o resumo. Seu contato fica separado das respostas.</p><form id="f" novalidate><label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" maxlength="80"><label for="zap">WhatsApp com DDD</label><input id="zap" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20"><label style="display:flex;gap:12px;align-items:flex-start;font-weight:500"><input id="papo" type="checkbox" style="width:24px;height:24px;flex:none;accent-color:#FF7733;margin-top:2px">Também topo conversar com o Jorge por 10 minutos</label><button class="btn contorno" type="submit"><span>Quero receber</span><span aria-hidden="true">→</span></button><p class="erro" id="erro" role="alert"></p></form></div>':''));
+  (dono?'<div class="parte" id="contato"><h2>Quer ver o resultado?</h2><p class="nota" style="margin:0">Deixe seu WhatsApp e eu te mando o resumo. Seu contato fica separado das respostas.</p><form id="f" novalidate><label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" maxlength="80"><label for="zap">WhatsApp com DDD</label><input id="zap" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20"><label style="display:flex;gap:12px;align-items:flex-start;font-weight:500"><input id="testar" type="checkbox" style="width:24px;height:24px;flex:none;accent-color:#FF7733;margin-top:2px">Quero testar uma ferramenta nova para trazer clientes de volta</label><button class="btn contorno" type="submit"><span>Quero receber</span><span aria-hidden="true">→</span></button><p class="erro" id="erro" role="alert"></p></form></div>':''));
   var f=document.getElementById("f");if(!f)return;
   f.onsubmit=function(e){e.preventDefault();var n=document.getElementById("nome").value.trim(),z=document.getElementById("zap").value.replace(/\D/g,""),er=document.getElementById("erro"),b=f.querySelector("button");
     if(z.length>11&&z.slice(0,2)==="55")z=z.slice(2);
     if(n.length<2){er.textContent="Escreva seu nome.";return}if(!/^[1-9]{2}9\d{8}$/.test(z)){er.textContent="Confira o WhatsApp: DDD e 9 números.";return}
     b.disabled=true;er.textContent="";
-    chama("jorge_pesquisa_contato",{p_pesquisa:PESQUISA,p_nome:n,p_whatsapp:z,p_conversa:document.getElementById("papo").checked,p_teste:origem==="teste"}).then(function(){document.getElementById("contato").innerHTML='<h2>Anotado<span class="ponto">.</span></h2><p class="nota" style="margin:0">Quando o resumo estiver pronto, eu te mando.</p>'}).catch(function(){b.disabled=false;er.textContent="Não consegui salvar. Toque de novo."})}}
+    chama("jorge_pesquisa_contato",{p_pesquisa:PESQUISA,p_nome:n,p_whatsapp:z,p_testar:document.getElementById("testar").checked,p_teste:origem==="teste"}).then(function(){document.getElementById("contato").innerHTML='<h2>Anotado<span class="ponto">.</span></h2><p class="nota" style="margin:0">Quando o resumo estiver pronto, eu te mando.</p>'}).catch(function(){b.disabled=false;er.textContent="Não consegui salvar. Toque de novo."})}}
 volta.onclick=function(){if(i<=0)abertura();else{i--;pergunta()}};
 abertura();
 })();
