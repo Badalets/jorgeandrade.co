@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 perguntas para quem tem um negócio | Jorge Andrade Jr.</title>
+<meta name="description" content="Uma pesquisa anônima do Jorge Andrade Jr. com donos de negócio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171717">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="12 perguntas para quem tem um negócio">
+<meta property="og:description" content="Pesquisa anônima. Você responde com um toque.">
+<meta property="og:url" content="https://jorgeandrade.co/pesquisa/">
+<meta property="og:image" content="https://jorgeandrade.co/assets/img/og.jpg">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(../assets/fonts/barlow-condensed-800.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(../assets/fonts/barlow-condensed-500.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(../assets/fonts/inter-var.woff2) format("woff2")}
+:root{--carvao:#171717;--off:#F4F1E8;--laranja:#FF7733;--concreto:#A9AAA4;--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--texto:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--carvao);color:var(--off);font-family:var(--texto);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+.caixa{width:100%;max-width:600px;margin:0 auto;padding:0 22px}
+header .caixa{display:flex;align-items:center;justify-content:space-between;min-height:62px}
+.marca{font-family:var(--display);font-weight:800;font-size:28px;line-height:1;color:var(--off);text-decoration:none}
+.ponto{color:var(--laranja)}
+.voltar{background:none;border:0;color:var(--off);font:600 16px var(--texto);min-height:44px;padding:0 0 0 16px;cursor:pointer}
+.barra{height:4px;background:rgba(244,241,232,.14)}
+.barra i{display:block;height:100%;width:0;background:var(--laranja);transition:width .25s}
+main{flex:1;padding:26px 0 calc(36px + env(safe-area-inset-bottom))}
+h1,h2{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.96;margin:0;outline:none;text-wrap:balance}
+h1{font-size:clamp(50px,14vw,76px)}
+h2{font-size:clamp(33px,8.6vw,46px);line-height:1;margin-bottom:22px}
+.passo{font-family:var(--display);font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:15px;color:var(--concreto);margin:0 0 12px}
+.dica{margin:-12px 0 18px;color:var(--concreto);font-size:16px}
+.texto{margin:22px 0 26px}.texto p{margin:0 0 .8em}
+.quem{display:flex;align-items:center;gap:14px;margin:0 0 26px}
+.quem img{width:58px;height:58px;object-fit:cover;object-position:50% 22%;border-radius:50%}
+.quem b{display:block;line-height:1.25}.quem span{color:var(--concreto);font-size:15px}
+.ops{display:grid;gap:10px}
+.op{width:100%;min-height:56px;padding:13px 18px;text-align:left;background:transparent;border:2px solid rgba(244,241,232,.28);color:var(--off);font:500 17px/1.35 var(--texto);cursor:pointer;border-radius:0}
+.op[aria-pressed=true]{background:var(--off);border-color:var(--off);color:var(--carvao);font-weight:600}
+@media(hover:hover){.op:not([aria-pressed=true]):hover{border-color:var(--laranja)}}
+.btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;padding:14px 22px;margin-top:18px;background:var(--laranja);color:var(--carvao);border:0;border-radius:0;font:800 23px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.contorno{background:none;border:2px solid rgba(244,241,232,.5);color:var(--off)}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input,textarea{width:100%;background:var(--off);color:var(--carvao);border:0;border-radius:0;padding:14px 16px;font:500 17px/1.45 var(--texto)}
+textarea{min-height:130px;resize:vertical}
+.nota{color:var(--concreto);font-size:15px;margin:18px 0 0}
+#extra .btn{scroll-margin-bottom:24px}
+.erro{color:#FFB08A;font-size:16px;margin:12px 0 0;min-height:1.5em}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.barra i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="caixa"><a class="marca" href="https://jorgeandrade.co/" aria-label="Jorge, site">JORGE<span class="ponto">.</span></a><button class="voltar" id="voltar" type="button" hidden>← Voltar</button></div><div class="barra"><i id="barra"></i></div></header>
+<main><div class="caixa" id="tela" aria-live="polite"></div></main>
+<script>
+(function(){
+"use strict";
+var URL_BANCO="https://psscqfipwrcazvsmllrn.supabase.co", CHAVE="sb_publishable_QG4h9aOj5eWsdQoO58Vo4w_hxw3lEgk", DEMO=window.PESQUISA_DEMO===true, PESQUISA="donos-2027";
+var P=[
+ {id:"ramo",t:"Qual é o seu negócio?",o:[["loja","Loja ou comércio"],["beleza","Salão, barbearia ou estética"],["comida","Restaurante, café ou alimentação"],["auto","Oficina ou estética automotiva"],["saude","Clínica, academia ou estúdio"],["servico","Prestação de serviços"],["b2b","Vendo para outras empresas"],["outro","Outro negócio"],["nenhum","Não tenho um negócio"]]},
+ {id:"tamanho",t:"Quantas pessoas trabalham nele, contando você?",o:[["1","Só eu"],["2-5","De 2 a 5"],["6-20","De 6 a 20"],["21+","Mais de 20"]]},
+ {id:"preocupa",t:"O que mais preocupa você no negócio hoje?",mistura:true,o:[["novos","Conseguir clientes novos"],["voltar","Fazer quem já comprou voltar"],["desconto","Vender sem dar tanto desconto"],["caixa","Dinheiro no caixa"],["tempo","Falta de tempo"],["equipe","Equipe"]]},
+ {id:"ticket",t:"Em média, quanto um cliente gasta em cada compra com você?",o:[["100","Até R$ 100"],["300","De R$ 101 a R$ 300"],["1000","De R$ 301 a R$ 1.000"],["5000","De R$ 1.001 a R$ 5.000"],["mais","Mais de R$ 5.000"],["nao_sei","Não sei dizer"]]},
+ {id:"volta",t:"De quanto em quanto tempo um bom cliente compra de novo?",o:[["semana","Toda semana"],["mes","Todo mês"],["semestre","A cada 2 a 6 meses"],["ano","Uma vez por ano"],["nao","Quase nunca compra de novo"],["nao_sei","Não sei dizer"]]},
+ {id:"percebe",t:"Quando um bom cliente para de comprar, como você fica sabendo?",o:[["sistema","Um sistema me mostra"],["lista","Eu confiro numa lista"],["memoria","Vou lembrando de cabeça"],["acaso","Só percebo por acaso"],["nao","Quase nunca fico sabendo"]]},
+ {id:"ultima",t:"Quando foi a última vez que você chamou um cliente que tinha parado de comprar?",o:[["semana","Nos últimos 7 dias"],["mes","Neste último mês"],["mais","Faz mais de um mês"],["nao_lembro","Não lembro"],["nunca","Nunca chamei"]]},
+ {id:"trava",t:"O que mais atrapalha na hora de chamar esse cliente?",o:[["tempo","Falta tempo"],["quem","Não sei quem chamar"],["texto","Não sei o que escrever"],["vergonha","Parece que estou incomodando"],["retorno","Já tentei e não funcionou"],["nada","Nada, eu já faço isso"],["sem_necessidade","Não preciso fazer isso"]]},
+ {id:"motivo",t:"O que você mais usa para fazer um cliente voltar?",o:[["desconto","Desconto ou promoção"],["presente","Brinde ou presente"],["pontos","Programa de pontos"],["mensagem","Mensagem, sem oferecer nada"],["atendimento","Só o bom atendimento"],["nada","Não faço nada para isso"]]},
+ {id:"usa",t:"Quem ou o que ajuda você a chamar esse cliente?",o:[["sozinho","Faço sem ajuda"],["ia","ChatGPT ou outra IA"],["sistema","Um sistema ou aplicativo"],["equipe","Alguém da equipe"],["nao_chamo","Não chamo"]]},
+ {id:"pagou",t:"Você já pagou por algo para fazer clientes voltarem?",d:"Pode ser um sistema, um aplicativo ou o serviço de alguém.",o:[["pago","Sim, pago hoje"],["parei","Já paguei e parei"],["procurei","Procurei, mas não paguei"],["nunca","Nunca procurei"]]},
+ {id:"aberta",t:"O que você mais quer resolver com os seus clientes em 2027?",d:"Escreva do seu jeito. Se preferir, pode pular.",livre:true}
+];
+P.forEach(function(p){if(p.mistura)for(var k=p.o.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=p.o[k];p.o[k]=p.o[j];p.o[j]=x}});
+var q=new URLSearchParams(location.search), ORIG={a:"amigos",i:"indicacao",s:"story",n:"anuncio",b:"bio",t:"teste"};
+var origem=ORIG[q.get("o")]||"direto", r={}, i=-1, comecou=false, terminou=false, id=novoId();
+var tela=document.getElementById("tela"), volta=document.getElementById("voltar"), barra=document.getElementById("barra");
+function novoId(){return crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,function(c){return(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16)})}
+function chama(fn,corpo){
+  if(DEMO)return Promise.resolve(true);
+  return fetch(URL_BANCO+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:CHAVE,Authorization:"Bearer "+CHAVE},body:JSON.stringify(corpo)}).then(function(x){if(!x.ok)throw new Error(x.status);return x.json()}).then(function(v){if(v!==true)throw new Error("recusado");return true});
+}
+var fila=Promise.resolve();
+function grava(fim){var c={p_id:id,p_pesquisa:PESQUISA,p_origem:origem,p_respostas:JSON.parse(JSON.stringify(r)),p_passo:Math.max(i+1,0),p_fim:!!fim};
+  var tenta=function(){return chama("jorge_pesquisa_salvar",c)};
+  var res=fila.then(function(){return tenta().catch(tenta)}); fila=res.catch(function(){}); return res}
+function el(h){tela.innerHTML=h;window.scrollTo(0,0);var t=tela.querySelector("h1,h2");if(t&&comecou){t.tabIndex=-1;t.focus({preventScroll:true})}}
+function progresso(){barra.style.width=(terminou?100:Math.max(i,0)/P.length*100)+"%";volta.hidden=terminou||i<0}
+function abertura(){i=-1;progresso();
+  el('<h1>12 perguntas para quem tem um negócio</h1><div class="texto"><p>Estou ajustando meus planos para 2027 e quero ouvir quem também tem um negócio.</p><p>É anônimo e você responde com um toque. Só a última é de escrever, e dá para pular. Conte como é no seu dia a dia, mesmo o que ainda não está do jeito que você gostaria.</p></div><div class="quem"><img src="../assets/img/jorge-480.jpg" alt="" width="58" height="58"><div><b>Jorge Andrade Jr.</b><span>Empreendedor em Curitiba</span></div></div><button class="btn" id="ir" type="button"><span>Começar</span><span aria-hidden="true">→</span></button><p class="nota">Suas respostas vão me ajudar em um projeto para donos de negócio. Guardo só o que você responder e por qual link chegou.</p>');
+  document.getElementById("ir").onclick=function(){comecou=true;i=0;grava(false).catch(function(){});pergunta()}}
+function pergunta(){progresso();var p=P[i],h='<p class="passo">Pergunta '+(i+1)+' de '+P.length+'</p><h2>'+p.t+'</h2>'+(p.d?'<p class="dica">'+p.d+'</p>':'');
+  if(p.livre){el(h+'<textarea id="livre" maxlength="600" aria-label="Sua resposta"></textarea><button class="btn" id="ok" type="button"><span>Enviar respostas</span><span aria-hidden="true">→</span></button><p class="erro" id="erro" role="alert"></p>');
+    var a=document.getElementById("livre");a.value=r[p.id]||"";a.oninput=function(){r[p.id]=a.value.trim()};document.getElementById("ok").onclick=function(){envia(this)};return}
+  var sel=[].concat(r[p.id]||[]);
+  el(h+'<div class="ops">'+p.o.map(function(o){return'<button type="button" class="op" data-v="'+o[0]+'" aria-pressed="'+(sel.indexOf(o[0])>=0)+'">'+o[1]+'</button>'}).join("")+'</div><div id="extra"></div>');
+  var bs=[].slice.call(tela.querySelectorAll(".op"));
+  function pinta(){bs.forEach(function(b){b.setAttribute("aria-pressed",sel.indexOf(b.dataset.v)>=0)})}
+  function campoOutro(){var x=document.getElementById("extra");
+    x.innerHTML='<label for="qual">Qual é o seu negócio?</label><input id="qual" maxlength="60" autocomplete="off" placeholder="Ex.: lavanderia, floricultura"><button class="btn" id="ok" type="button"><span>Continuar</span><span aria-hidden="true">→</span></button>';
+    var c=document.getElementById("qual");c.value=r.ramo_outro||"";
+    function segue(){var t=c.value.trim();if(t)r.ramo_outro=t;else delete r.ramo_outro;avanca()}
+    document.getElementById("ok").onclick=segue;c.onkeydown=function(e){if(e.key==="Enter")segue()};return c}
+  if(p.id==="ramo"&&sel[0]==="outro")campoOutro();
+  bs.forEach(function(b){b.onclick=function(){var v=b.dataset.v;
+    if(p.id==="ramo"&&v==="outro"){sel=[v];pinta();r.ramo=v;var c=campoOutro();c.focus({preventScroll:true});document.getElementById("ok").scrollIntoView({block:"end"});return}
+    if(p.id==="ramo")delete r.ramo_outro;
+    sel=[v];pinta();bs.forEach(function(x){x.disabled=true});r[p.id]=v;
+    setTimeout(function(){if(v==="nenhum"){envia(null);return}avanca()},180)}});
+}
+function avanca(){i++;grava(false).catch(function(){});pergunta()}
+function envia(b){if(b){b.disabled=true;b.firstChild.textContent="Enviando…"}
+  grava(true).then(fim).catch(function(){if(b){b.disabled=false;b.firstChild.textContent="Tentar de novo";document.getElementById("erro").textContent="Não consegui enviar. Confira a internet e toque de novo."}else fim()})}
+function fim(){terminou=true;progresso();var dono=r.ramo!=="nenhum";
+  var link="https://jorgeandrade.co/pesquisa/?o=i", msg="O Jorge Andrade está fazendo uma pesquisa anônima com quem tem um negócio. São 12 perguntas, respondidas com um toque:\n\n"+link;
+  el('<h1>Obrigado<span class="ponto">.</span></h1><div class="texto"><p>'+(dono?'Sua resposta chegou e vai me ajudar bastante.':'Esta pesquisa é para quem tem um negócio.')+'</p></div><h2 style="font-size:30px;margin-bottom:0">Conhece alguém que tem um negócio?</h2><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'"><span>Enviar no WhatsApp</span><span aria-hidden="true">→</span></a>')}
+volta.onclick=function(){if(i<=0)abertura();else{i--;pergunta()}};
+abertura();
+})();
+</script>
+</body>
+</html>
