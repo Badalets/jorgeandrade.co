@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>10 perguntas para quem tem um negócio | Jorge Andrade Jr.</title>
+<title>11 perguntas para quem tem um negócio | Jorge Andrade Jr.</title>
 <meta name="description" content="Uma pesquisa anônima do Jorge Andrade Jr. com donos de negócio.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#171717">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="10 perguntas para quem tem um negócio">
-<meta property="og:description" content="Pesquisa anônima. Quase tudo se responde com um toque.">
+<meta property="og:title" content="11 perguntas para quem tem um negócio">
+<meta property="og:description" content="Pesquisa anônima. Você responde com um toque.">
 <meta property="og:url" content="https://jorgeandrade.co/pesquisa/">
 <meta property="og:image" content="https://jorgeandrade.co/assets/img/og.jpg">
 <style>
@@ -69,11 +69,12 @@ var P=[
  {id:"tamanho",t:"Quantas pessoas trabalham nele, contando você?",o:[["1","Só eu"],["2-5","De 2 a 5"],["6-20","De 6 a 20"],["21+","Mais de 20"]]},
  {id:"percebe",t:"Quando um bom cliente para de comprar, como você fica sabendo?",o:[["sistema","Um sistema me mostra"],["lista","Eu confiro numa lista"],["memoria","Vou lembrando de cabeça"],["acaso","Só percebo por acaso"],["nao","Quase nunca fico sabendo"]]},
  {id:"ultima",t:"Quando foi a última vez que você chamou um cliente que tinha parado de comprar?",o:[["semana","Nos últimos 7 dias"],["mes","Neste último mês"],["mais","Faz mais de um mês"],["nao_lembro","Não lembro"],["nunca","Nunca chamei"]]},
- {id:"trava",t:"O que mais atrapalha na hora de chamar esse cliente?",d:"Escolha até duas.",max:2,o:[["tempo","Falta tempo"],["quem","Não sei quem chamar"],["texto","Não sei o que escrever"],["vergonha","Parece que estou incomodando"],["retorno","Já tentei e não funcionou"],["nada","Nada, eu já faço isso"],["sem_necessidade","Não preciso fazer isso"]]},
+ {id:"trava",t:"O que mais atrapalha na hora de chamar esse cliente?",o:[["tempo","Falta tempo"],["quem","Não sei quem chamar"],["texto","Não sei o que escrever"],["vergonha","Parece que estou incomodando"],["retorno","Já tentei e não funcionou"],["nada","Nada, eu já faço isso"],["sem_necessidade","Não preciso fazer isso"]]},
  {id:"como",t:"Como você costuma chamar um cliente no WhatsApp?",o:[["escrevo","Escrevo na hora"],["pronto","Copio um texto pronto"],["audio","Gravo um áudio"],["ferramenta","Uma ferramenta envia por mim"],["nao","Não chamo pelo WhatsApp"]]},
  {id:"pagou",t:"Você já pagou por uma ferramenta para cuidar dos seus clientes?",o:[["pago","Sim, pago hoje"],["parei","Já paguei e parei"],["gratis","Só usei de graça"],["nunca","Nunca usei"]]},
- {id:"ia",t:"Nos últimos 7 dias, você usou inteligência artificial no trabalho?",o:[["diario","Quase todo dia"],["algumas","Algumas vezes"],["nao_semana","Não nesta semana"],["nunca","Nunca usei no trabalho"]]},
+ {id:"ia",t:"Você já usou inteligência artificial para chamar um cliente de volta?",o:[["sempre","Sim, uso sempre"],["algumas","Sim, algumas vezes"],["outro_uso","Uso IA, mas nunca para isso"],["nao_uso","Não uso IA"]]},
  {id:"outros",t:"E os donos de negócio que você conhece: quantos chamam de volta quem parou de comprar?",o:[["todos","Quase todos"],["metade","Mais ou menos metade"],["poucos","Poucos"],["nenhum","Quase nenhum"],["nao_sei","Não sei dizer"]]},
+ {id:"preco",t:"Quanto você pagaria por um ano de uma ferramenta assim?",d:"Ela mostra quem parou de comprar, deixa a mensagem pronta e dá pontos para quem volta.",o:[["97","Até R$ 97"],["297","De R$ 98 a R$ 297"],["697","De R$ 298 a R$ 697"],["mais","Mais de R$ 697"],["gratis","Só usaria de graça"],["nao","Não usaria"]]},
  {id:"aberta",t:"O que você mais quer resolver com os seus clientes em 2027?",d:"Escreva do seu jeito. Se preferir, pode pular.",livre:true}
 ];
 var q=new URLSearchParams(location.search), ORIG={a:"amigos",i:"indicacao",s:"story",n:"anuncio",b:"bio",t:"teste"};
@@ -91,27 +92,24 @@ function grava(fim){var c={p_id:id,p_pesquisa:PESQUISA,p_origem:origem,p_respost
 function el(h){tela.innerHTML=h;window.scrollTo(0,0);var t=tela.querySelector("h1,h2");if(t&&comecou){t.tabIndex=-1;t.focus({preventScroll:true})}}
 function progresso(){barra.style.width=(terminou?100:Math.max(i,0)/P.length*100)+"%";volta.hidden=terminou||i<0}
 function abertura(){i=-1;progresso();
-  el('<h1>10 perguntas para quem tem um negócio</h1><div class="texto"><p>Estou ajustando meus planos para 2027 e quero ouvir quem também tem um negócio.</p><p>É anônimo e quase tudo se responde com um toque. Conte como é no seu dia a dia, mesmo o que ainda não está do jeito que você gostaria.</p></div><div class="quem"><img src="../assets/img/jorge-480.jpg" alt="" width="58" height="58"><div><b>Jorge Andrade Jr.</b><span>Empreendedor em Curitiba</span></div></div><button class="btn" id="ir" type="button"><span>Começar</span><span aria-hidden="true">→</span></button><p class="nota">Suas respostas vão me ajudar em um projeto para donos de negócio. Guardo só o que você responder e por qual link chegou.</p>');
+  el('<h1>11 perguntas para quem tem um negócio</h1><div class="texto"><p>Estou ajustando meus planos para 2027 e quero ouvir quem também tem um negócio.</p><p>É anônimo e você responde com um toque. Só a última é de escrever, e dá para pular. Conte como é no seu dia a dia, mesmo o que ainda não está do jeito que você gostaria.</p></div><div class="quem"><img src="../assets/img/jorge-480.jpg" alt="" width="58" height="58"><div><b>Jorge Andrade Jr.</b><span>Empreendedor em Curitiba</span></div></div><button class="btn" id="ir" type="button"><span>Começar</span><span aria-hidden="true">→</span></button><p class="nota">Suas respostas vão me ajudar em um projeto para donos de negócio. Guardo só o que você responder e por qual link chegou.</p>');
   document.getElementById("ir").onclick=function(){comecou=true;i=0;grava(false).catch(function(){});pergunta()}}
 function pergunta(){progresso();var p=P[i],h='<p class="passo">Pergunta '+(i+1)+' de '+P.length+'</p><h2>'+p.t+'</h2>'+(p.d?'<p class="dica">'+p.d+'</p>':'');
   if(p.livre){el(h+'<textarea id="livre" maxlength="600" aria-label="Sua resposta"></textarea><button class="btn" id="ok" type="button"><span>Enviar respostas</span><span aria-hidden="true">→</span></button><p class="erro" id="erro" role="alert"></p>');
     var a=document.getElementById("livre");a.value=r[p.id]||"";a.oninput=function(){r[p.id]=a.value.trim()};document.getElementById("ok").onclick=function(){envia(this)};return}
   var sel=[].concat(r[p.id]||[]);
-  el(h+'<div class="ops">'+p.o.map(function(o){return'<button type="button" class="op" data-v="'+o[0]+'" aria-pressed="'+(sel.indexOf(o[0])>=0)+'">'+o[1]+'</button>'}).join("")+'</div>'+(p.max?'<button class="btn" id="ok" type="button"'+(sel.length?'':' disabled')+'><span>Continuar</span><span aria-hidden="true">→</span></button>':''));
+  el(h+'<div class="ops">'+p.o.map(function(o){return'<button type="button" class="op" data-v="'+o[0]+'" aria-pressed="'+(sel.indexOf(o[0])>=0)+'">'+o[1]+'</button>'}).join("")+'</div>');
   var bs=[].slice.call(tela.querySelectorAll(".op"));
   function pinta(){bs.forEach(function(b){b.setAttribute("aria-pressed",sel.indexOf(b.dataset.v)>=0)})}
   bs.forEach(function(b){b.onclick=function(){var v=b.dataset.v;
-    if(p.max){var so=["nada","sem_necessidade"],k=sel.indexOf(v);
-      if(k>=0)sel.splice(k,1);else if(so.indexOf(v)>=0)sel=[v];else{sel=sel.filter(function(x){return so.indexOf(x)<0});if(sel.length>=p.max)sel.shift();sel.push(v)}
-      pinta();document.getElementById("ok").disabled=!sel.length;return}
     sel=[v];pinta();bs.forEach(function(x){x.disabled=true});r[p.id]=v;
     setTimeout(function(){if(v==="nenhum"){envia(null);return}avanca()},180)}});
-  if(p.max)document.getElementById("ok").onclick=function(){r[p.id]=sel.slice();avanca()}}
+}
 function avanca(){i++;grava(false).catch(function(){});pergunta()}
 function envia(b){if(b){b.disabled=true;b.firstChild.textContent="Enviando…"}
   grava(true).then(fim).catch(function(){if(b){b.disabled=false;b.firstChild.textContent="Tentar de novo";document.getElementById("erro").textContent="Não consegui enviar. Confira a internet e toque de novo."}else fim()})}
 function fim(){terminou=true;progresso();var dono=r.ramo!=="nenhum";
-  var link="https://jorgeandrade.co/pesquisa/?o=i", msg="O Jorge Andrade está fazendo uma pesquisa anônima com quem tem um negócio. São 10 perguntas, quase tudo de um toque:\n\n"+link;
+  var link="https://jorgeandrade.co/pesquisa/?o=i", msg="O Jorge Andrade está fazendo uma pesquisa anônima com quem tem um negócio. São 11 perguntas, respondidas com um toque:\n\n"+link;
   el('<h1>Obrigado<span class="ponto">.</span></h1><div class="texto"><p>'+(dono?'Sua resposta chegou e vai me ajudar bastante.':'Esta pesquisa é para quem tem um negócio.')+'</p></div><h2 style="font-size:30px;margin-bottom:0">Conhece alguém que tem um negócio?</h2><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'"><span>Enviar no WhatsApp</span><span aria-hidden="true">→</span></a>'+
   (dono?'<div class="parte" id="contato"><h2>Quer ver o resultado?</h2><p class="nota" style="margin:0">Deixe seu WhatsApp e eu te mando o resumo. Seu contato fica separado das respostas.</p><form id="f" novalidate><label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" maxlength="80"><label for="zap">WhatsApp com DDD</label><input id="zap" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20"><label style="display:flex;gap:12px;align-items:flex-start;font-weight:500"><input id="papo" type="checkbox" style="width:24px;height:24px;flex:none;accent-color:#FF7733;margin-top:2px">Também topo conversar com o Jorge por 10 minutos</label><button class="btn contorno" type="submit"><span>Quero receber</span><span aria-hidden="true">→</span></button><p class="erro" id="erro" role="alert"></p></form></div>':''));
   var f=document.getElementById("f");if(!f)return;
